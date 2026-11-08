@@ -422,7 +422,7 @@ dialog::backdrop{background:rgba(14,20,36,.55);backdrop-filter:blur(3px)}
 <div id="gate">
   <div class="gate-loading" id="gateLoading"><span class="spinner"></span> Loading…</div>
   <form class="gate-card" id="gateForm" autocomplete="on" novalidate hidden>
-    <div class="gate-brand"><div class="gate-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><small>...</small><b>BSc (Hons) Computer Science - Group A - Time Table</b></div></div>
+    <div class="gate-brand"><div class="gate-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><small>Solent University · London RAV</small><b>BSc (Hons) Computer Science - Group A - Time Table</b></div></div>
     <h2>Sign in</h2>
     <p class="lead">This timetable is private. Sign in with the account your course admin gave you.</p>
     <p class="gate-msg" id="gateMsg" role="alert"></p>
@@ -430,7 +430,7 @@ dialog::backdrop{background:rgba(14,20,36,.55);backdrop-filter:blur(3px)}
     <label class="field"><span>Password</span><span class="pwbox"><input id="gPass" name="password" type="password" autocomplete="current-password" required><button type="button" class="pwtoggle" data-for="gPass">Show</button></span></label>
     <label class="remember"><input type="checkbox" id="gRemember"> Keep me signed in on this device</label>
     <button class="btn dark block" id="gBtn" type="submit">Sign in</button>
-    <div class="gate-foot"><span>No account? Ask from page admin (Amal).</span><a href="#" id="gAdmin">Admin portal</a></div>
+    <div class="gate-foot"><span>No account? Ask your course admin.</span><a href="#" id="gAdmin">Admin portal</a></div>
   </form>
 </div>
 
@@ -440,7 +440,7 @@ dialog::backdrop{background:rgba(14,20,36,.55);backdrop-filter:blur(3px)}
     <h1>BSc (Hons) Computer Science <span class="dash">-</span> Group A <span class="dash">-</span> Time Table</h1>
     <div class="top-row">
       <div class="sub">
-        <span class="pill">QA Solent University · London RAV</span>
+        <span class="pill">Solent University · London RAV</span>
         <span class="pill">Semester 1 · 2026/27</span>
         <span class="pill">Evening programme</span>
       </div>
@@ -874,6 +874,7 @@ function prepare() {
     startAt: at(s.date, s.start), endAt: at(s.date, s.end),
     mins: toMin(s.end) - toMin(s.start), staff: s.staff || [] }))
     .sort((a,b) => a.startAt - b.startAt);
+  numberTeachingWeeks(sessions);
   data.modules.forEach((m,i) => styleOf[m.code] = PALETTE[i % PALETTE.length]);
   if (!F.modules) F.modules = data.modules.map(m => m.code);
   F.modules = F.modules.filter(c => styleOf[c]);
@@ -890,6 +891,17 @@ function prepare() {
     : `Timetable updated <b>${changed.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</b>`;
   $('#dataDot').classList.toggle('local', source === 'preview');
   $('#previewBar').classList.toggle('show', source === 'preview');
+}
+/* Week 1 = the Monday–Sunday week of the first class. Worked out from the dates every time data
+   loads, so the numbering stays right after any update (TermTime's own number is kept as termWeek). */
+function numberTeachingWeeks(list) {
+  if (!list.length) return;
+  const monday = d => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() - (x.getUTCDay() + 6) % 7); return x; };
+  const first = monday(list.reduce((m, s) => s.date < m ? s.date : m, list[0].date));
+  list.forEach(s => {
+    if (s.termWeek == null) s.termWeek = s.week;
+    s.week = Math.round((monday(s.date) - first) / 6048e5) + 1;
+  });
 }
 const cleanName = n => n.replace(/\s*\(\d+\)\s*$/, '');
 
@@ -1099,7 +1111,7 @@ function card(s, now, nextUp) {
       <div class="more" id="${id}">
         <dl>
           <dt>Activity</dt><dd>${esc(s.activity)}</dd>
-          <dt>Teaching week</dt><dd>Week ${s.week}</dd>
+          <dt>Teaching week</dt><dd>Week ${s.week}${s.termWeek != null && s.termWeek !== s.week ? ` <span style="color:var(--muted);font-weight:500">(TermTime week ${s.termWeek})</span>` : ''}</dd>
           <dt>When</dt><dd>${fmtDate(s.date,{weekday:'long',day:'numeric',month:'long'})}, ${s.start}–${s.end}</dd>
           ${s.building ? `<dt>Address</dt><dd>${esc(s.building)}</dd>` : ''}
           ${s.mode==='Online' ? `<dt>Join link</dt><dd>${safeUrl(s.joinUrl) ? `<a href="${esc(s.joinUrl)}" target="_blank" rel="noopener">${esc(s.joinUrl.replace('https://',''))}</a>` : 'See the TermTime portal'}</dd>` : ''}
