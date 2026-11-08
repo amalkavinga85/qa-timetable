@@ -380,6 +380,63 @@ dialog::backdrop{background:rgba(14,20,36,.55);backdrop-filter:blur(3px)}
   .user-chip .who{display:none}
 }
 
+/* ---------- Assessments (light red) ---------- */
+:root{--as-bg:#fff1f1;--as-head:#ffdcdc;--as-line:#f5c2c2;--as-ink:#b42323;--as-dot:#e35d5d}
+.card.assess{background:var(--as-bg);border-color:var(--as-line)}
+.card.assess .card-h{background:var(--as-head);color:var(--as-ink)}
+.card.assess .time b{color:var(--as-ink)}
+.card.assess h4{color:#7d1a1a}
+.card.assess .meta svg{color:var(--as-dot)}
+.badge.assess{background:#ffe0e0;color:var(--as-ink)}
+.as-when{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--as-dot);color:#fff;margin-left:auto}
+.as-when.done{background:#e6e9ef;color:var(--muted)}
+.day.has-assess{background:#fff6f6;border-color:#f5c9c9}
+.day.has-assess h3{color:#a32222}
+.day.has-assess h3 span{color:#b84a4a}
+.wchip .as-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--as-dot);margin-left:4px;vertical-align:2px}
+.wchip.assess.wempty{border-color:var(--as-dot);border-style:solid;background:rgba(227,93,93,.16)}
+.wchip.assess[aria-current="true"]{background:#fff;color:var(--ink);border-color:#fff;opacity:1}
+.wchip.assess[aria-current="true"] span{color:var(--as-ink)}
+.stats .as b{color:#ff9a9a}
+.tag-red{background:#ffdede;color:#b42323;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px}
+.next .as-line{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-2);font-size:13.5px;color:var(--ink-2)}
+.next .as-line b{color:var(--as-ink)}
+.next .as-line button{border:0;background:none;color:var(--as-ink);font-weight:800;text-decoration:underline;padding:0;margin-left:6px;font-size:13px}
+.as-count{font-size:12px;font-weight:800;color:var(--as-ink);background:#ffe0e0;padding:2px 8px;border-radius:99px;margin-left:6px}
+.alist{display:grid;gap:8px}
+.arow{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--as-line);border-left:4px solid var(--as-dot);border-radius:12px;padding:10px 12px}
+.arow .grow{flex:1;min-width:0}
+.arow b{display:block;font-size:14px}
+.arow small{color:var(--muted);font-size:12.5px}
+.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media (max-width:720px){.agrid{grid-template-columns:1fr}}
+
+/* ---------- Reminders ---------- */
+.rem-btn{position:relative}
+.rem-btn .dot-on{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#22a06b;border:2px solid var(--bg)}
+.alerts{position:fixed;top:16px;right:16px;z-index:60;display:flex;flex-direction:column;gap:10px;width:min(380px,calc(100vw - 24px));pointer-events:none}
+.alert{pointer-events:auto;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c,var(--blue));border-radius:16px;padding:14px 14px 12px 16px;box-shadow:0 18px 50px rgba(10,16,30,.25);animation:slidein .3s ease both}
+.alert.class{--c:var(--navy)}
+.alert.class.now{--c:var(--live)}
+.alert.assess{--c:var(--as-dot);background:#fff6f6}
+@keyframes slidein{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.alert .ah{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.alert .ah svg{width:15px;height:15px;color:var(--c)}
+.alert .ah button{margin-left:auto;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;padding:0 2px}
+.alert .at{font-weight:800;font-size:16px;margin:6px 0 2px}
+.alert.assess .at{color:#7d1a1a}
+.alert .ab{color:var(--ink-2);font-size:13.5px}
+.alert .aa{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.remgrid{display:grid;gap:12px}
+.remrow{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel-2)}
+.remrow b{display:block;font-size:14.5px}
+.remrow small{color:var(--ink-2);font-size:13px}
+.remrow select{border:1.5px solid var(--line-2);border-radius:10px;padding:6px 8px;background:#fff}
+.notif-state{font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:#eef0f4;color:var(--ink-2);margin-left:6px}
+.notif-state.on{background:#e6f6ee;color:#11734a}
+.notif-state.off{background:#ffe3e3;color:#b42323}
+@media (max-width:560px){.alerts{top:auto;bottom:12px;right:12px;left:12px;width:auto}}
+
 /* ---------- Mobile ---------- */
 .mobile-bar{display:none}
 .drawer-close{display:none}
@@ -422,13 +479,13 @@ dialog::backdrop{background:rgba(14,20,36,.55);backdrop-filter:blur(3px)}
   <form class="gate-card" id="gateForm" autocomplete="on" novalidate hidden>
     <div class="gate-brand"><div class="gate-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><small>Solent University · London RAV</small><b>BSc (Hons) Computer Science - Group A - Time Table</b></div></div>
     <h2>Sign in</h2>
-    <p class="lead">This timetable is private. Sign in with the account your page admin gave you.</p>
+    <p class="lead">This timetable is private. Sign in with the account your course admin gave you.</p>
     <p class="gate-msg" id="gateMsg" role="alert"></p>
     <label class="field"><span>Username</span><input id="gUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
     <label class="field"><span>Password</span><span class="pwbox"><input id="gPass" name="password" type="password" autocomplete="current-password" required><button type="button" class="pwtoggle" data-for="gPass">Show</button></span></label>
     <label class="remember"><input type="checkbox" id="gRemember"> Keep me signed in on this device</label>
     <button class="btn dark block" id="gBtn" type="submit">Sign in</button>
-    <div class="gate-foot"><span>No account? Ask your page admin.</span><a href="#" id="gAdmin">Admin portal</a></div>
+    <div class="gate-foot"><span>No account? Ask your course admin.</span><a href="#" id="gAdmin">Admin portal</a></div>
     <div class="gate-foot" style="margin-top:10px;padding-top:10px"><a href="privacy.html">Privacy notice</a><a href="#" id="gClear">Clear data on this device</a></div>
   </form>
 </div>
@@ -453,6 +510,7 @@ dialog::backdrop{background:rgba(14,20,36,.55);backdrop-filter:blur(3px)}
             Update timetable
           </button>
         </div>
+        <button class="btn sm rem-btn" id="remBtn" type="button" title="Reminders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg> Reminders<span class="dot-on" id="remDot" hidden></span></button>
         <div class="user-chip"><span class="avatar" id="uAvatar"></span><span class="who"><b id="uName"></b><small id="uRole"></small></span><button class="btn sm" id="signOutBtn" type="button">Sign out</button></div>
       </div>
     </div>
@@ -514,6 +572,7 @@ dialog::backdrop{background:rgba(14,20,36,.55);backdrop-filter:blur(3px)}
       </div>
 
       <div class="fgroup">
+        <label class="switch"><span>Show deadlines &amp; exams<span class="as-count" id="asCount"></span></span> <input type="checkbox" id="showAssess"></label>
         <label class="switch" style="margin-top:8px">Hide finished classes <input type="checkbox" id="hidePast"></label>
         <label class="switch" style="margin-top:8px">Remember my filters <input type="checkbox" id="rememberF"></label>
         <p class="hint" style="margin:4px 0 0">Saved in this browser only. <a href="privacy.html">Privacy</a></p>
@@ -534,6 +593,7 @@ dialog::backdrop{background:rgba(14,20,36,.55);backdrop-filter:blur(3px)}
             <div><b id="stClasses">0</b><span>classes</span></div>
             <div><b id="stHours">0</b><span>hours</span></div>
             <div><b id="stOnline">0</b><span>online</span></div>
+            <div class="as" id="stAsWrap" hidden><b id="stAs">0</b><span>assessments</span></div>
           </div>
         </div>
         <nav class="weeks" id="weekStrip" aria-label="Choose a week"></nav>
@@ -604,6 +664,29 @@ dialog::backdrop{background:rgba(14,20,36,.55);backdrop-filter:blur(3px)}
       </div>
     </div>
 
+    <section class="box" id="asAdmin" style="margin-top:18px">
+      <h3>Assessments &amp; deadlines <span class="as-count" id="asAdminCount"></span></h3>
+      <p class="hint" style="margin:-4px 0 12px">Shown as light-red cards on their day. Kept when you load new TermTime data. Changes go live when you publish.</p>
+      <div class="alist" id="asList"></div>
+      <details style="margin-top:12px">
+        <summary style="cursor:pointer;font-weight:800">Add an assessment</summary>
+        <form id="asForm" novalidate style="margin-top:12px">
+          <p class="form-err" id="asErr" role="alert"></p>
+          <div class="agrid">
+            <label class="field"><span>Module</span><select id="asModule"></select></label>
+            <label class="field"><span>Type</span><select id="asKind"><option value="Deadline">Submission deadline</option><option value="Exam">Exam / timed assessment</option></select></label>
+            <label class="field" style="grid-column:1/-1"><span>Title</span><input id="asTitle" placeholder="e.g. AE2 Software Product + Report"></label>
+            <label class="field"><span>Date</span><input id="asDate" type="date"></label>
+            <label class="field"><span id="asTimeLbl">Due time (optional)</span><input id="asTime" type="time"></label>
+            <label class="field"><span>Duration in minutes (exams)</span><input id="asDur" type="number" min="0" step="5" placeholder="e.g. 120"></label>
+            <label class="field"><span>Where (optional)</span><input id="asLoc" placeholder="e.g. Invigilated, on campus"></label>
+            <label class="field" style="grid-column:1/-1"><span>Details (optional)</span><input id="asDetail" placeholder="e.g. 100% of module"></label>
+          </div>
+          <button class="btn dark" type="submit">Add assessment</button>
+        </form>
+      </details>
+    </section>
+
     <details class="box gh" id="ghBox">
       <summary>Publishing settings <span class="tag" id="ghState">Not connected</span></summary>
       <p>Publishing saves the encrypted <code>vault.json</code> to your GitHub repository, and the site redeploys in about a minute. Create a <b>fine-grained personal access token</b> on GitHub with access to only this repository and <b>Contents: Read and write</b>. It is stored encrypted in this browser only.</p>
@@ -672,6 +755,26 @@ dialog::backdrop{background:rgba(14,20,36,.55);backdrop-filter:blur(3px)}
     <p class="lead" id="crLead" style="color:var(--ink-2);margin:0 0 12px"></p>
     <div class="cred" id="crBox"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn" type="button" data-close>Done</button><button class="btn dark" type="button" id="crCopy">Copy login details</button></div>
+  </div>
+</dialog>
+
+<div class="alerts" id="alerts" aria-live="assertive"></div>
+
+<dialog id="remDlg" aria-labelledby="remTitle" style="width:min(560px,calc(100vw - 24px))">
+  <div class="mhead"><h2 id="remTitle">Reminders</h2><button class="closex" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="mbody">
+    <p class="lead" style="color:var(--ink-2);margin:0 0 14px">Alerts appear while this site is open in a tab, including in the background. For reminders when the site is closed, add everything to your calendar (below).</p>
+    <div class="remgrid">
+      <div class="remrow"><div><b>Next-class alerts</b><small>An alert before each class starts, and when it begins. Online classes include a Join button.</small></div>
+        <div style="display:flex;gap:8px;align-items:center"><select id="remLead" aria-label="Minutes before class"><option value="5">5 min before</option><option value="10">10 min before</option><option value="15">15 min before</option><option value="30">30 min before</option><option value="60">1 hour before</option></select><label class="switch" style="padding:0"><span class="sr-only">Next-class alerts</span><input type="checkbox" id="remClasses"></label></div></div>
+      <div class="remrow"><div><b>Deadline &amp; exam reminders</b><small>7 days, 2 days and 1 day before, and on the day.</small></div>
+        <label class="switch" style="padding:0"><span class="sr-only">Deadline reminders</span><input type="checkbox" id="remDeadlines"></label></div>
+      <div class="remrow"><div><b>Pop-up notifications <span class="notif-state" id="notifState"></span></b><small>Shows reminders as system notifications, even when this tab is in the background.</small></div>
+        <button class="btn sm dark" id="notifBtn" type="button">Turn on</button></div>
+      <div class="remrow"><div><b>Add everything to my calendar</b><small>Downloads all classes and assessments with reminders built in (class: <span id="remLeadTxt">15</span> min before; deadlines: 7 days, 1 day and 2 hours before). Works with Google, Apple and Outlook calendars. Download again after the timetable changes.</small></div>
+        <button class="btn sm" id="icsAll" type="button">Download .ics</button></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="remTest" type="button">Send a test reminder</button><button class="btn dark" type="button" data-close>Done</button></div>
   </div>
 </dialog>
 
@@ -831,13 +934,15 @@ const icon = {
   coffee:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>',
   filter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16l-6 8v5l-4 2v-7z"/></svg>',
   video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3z"/></svg>',
+  note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
   map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
 };
 
 /* ============ State ============ */
 let data = null, source = 'published'; // 'preview' = admin draft not yet published
-let sessions = [], weeks = [], weekIdx = 0, styleOf = {};
-const defaults = () => ({ modules: null, types: [], mode: 'all', tod: 'any', hidePast: false });
+let sessions = [], assessments = [], weeks = [], weekIdx = 0, styleOf = {};
+const defaults = () => ({ modules: null, types: [], mode: 'all', tod: 'any', hidePast: false, showAssess: true });
 let REMEMBER_F = !(store.get(LS_FILTERS) || {}).off;
 let F = Object.assign(defaults(), REMEMBER_F ? (store.get(LS_FILTERS) || {}) : {});
 delete F.off;
@@ -876,7 +981,17 @@ function prepare() {
     startAt: at(s.date, s.start), endAt: at(s.date, s.end),
     mins: toMin(s.end) - toMin(s.start) }))
     .sort((a,b) => a.startAt - b.startAt);
-  numberTeachingWeeks(sessions);
+  if (!Array.isArray(data.assessments)) data.assessments = [];
+  const modName = Object.fromEntries(data.modules.map(m => [m.code, m.name]));
+  assessments = data.assessments.map(a => {
+    const t = a.due || a.start || '';
+    const startAt = at(a.date, t || '00:00');
+    const endAt = a.due ? at(a.date, a.due)
+      : a.start && a.durationMins ? new Date(startAt.getTime() + a.durationMins * 60000)
+      : at(addDays(a.date, 1), '00:00');
+    return { ...a, isAssess: true, moduleName: modName[a.moduleCode] || a.moduleCode, sortKey: t || '00:00', startAt, endAt };
+  }).sort((x, y) => x.startAt - y.startAt);
+  numberTeachingWeeks(sessions, assessments);
   data.modules.forEach((m,i) => styleOf[m.code] = PALETTE[i % PALETTE.length]);
   if (!F.modules) F.modules = data.modules.map(m => m.code);
   F.modules = F.modules.filter(c => styleOf[c]);
@@ -893,7 +1008,7 @@ function prepare() {
 }
 /* Week 1 = the Monday–Sunday week of the first class. Worked out from the dates every time data
    loads, so the numbering stays right after any update (TermTime's own number is kept as termWeek). */
-function numberTeachingWeeks(list) {
+function numberTeachingWeeks(list, extra = []) {
   if (!list.length) return;
   const monday = d => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() - (x.getUTCDay() + 6) % 7); return x; };
   const first = monday(list.reduce((m, s) => s.date < m ? s.date : m, list[0].date));
@@ -901,6 +1016,7 @@ function numberTeachingWeeks(list) {
     if (s.termWeek == null) s.termWeek = s.week;
     s.week = Math.round((monday(s.date) - first) / 6048e5) + 1;
   });
+  extra.forEach(a => { a.week = Math.round((monday(a.date) - first) / 6048e5) + 1; }); // assessments use the same weeks
 }
 // Lecturer names are not kept (data minimisation). Before dropping them, flag one-off sessions
 // taught by someone other than the usual lecturer, so the site can still say "different lecturer".
@@ -944,13 +1060,13 @@ function buildWeeks() {
   const map = new Map();
   sessions.forEach(s => { if (!map.has(s.week)) map.set(s.week, s); });
   const nums = [...map.keys()].sort((a,b) => a-b);
-  const first = nums[0], last = nums.at(-1);
+  const first = nums[0], last = Math.max(nums.at(-1), ...assessments.map(a => a.week));
   const ref = map.get(first);
   const mondayOfRef = addDays(ref.date, -((new Date(ref.date+'T12:00:00').getDay()+6)%7));
   weeks = [];
   for (let w = first; w <= last; w++) {
     const monday = addDays(mondayOfRef, (w - first) * 7);
-    weeks.push({ num: w, monday, sunday: addDays(monday, 6), has: map.has(w) });
+    weeks.push({ num: w, monday, sunday: addDays(monday, 6), has: map.has(w), assess: assessments.filter(a => a.week === w).length });
   }
 }
 const currentWeekIdx = () => {
@@ -972,19 +1088,21 @@ function matches(s, ignore) {
   if (F.hidePast && s.endAt < new Date()) return false;
   return true;
 }
+const showAssessment = a => F.showAssess && F.modules.includes(a.moduleCode) && !(F.hidePast && a.endAt < new Date());
 const activeFilterCount = () =>
   (F.modules.length !== data.modules.length) + (F.types.length > 0) + (F.mode !== 'all') +
-  (F.tod !== 'any') + (!!F.hidePast);
+  (F.tod !== 'any') + (!!F.hidePast) + (!F.showAssess);
 
 /* ============ Rendering ============ */
 function render() {
   const wk = weeks[weekIdx];
   const inWeek = sessions.filter(s => s.week === wk.num);
   const shown = inWeek.filter(s => matches(s));
+  const asWeek = assessments.filter(a => a.week === wk.num && showAssessment(a));
   renderFilters(inWeek);
-  renderHero(wk, shown);
+  renderHero(wk, shown, asWeek);
   renderNext();
-  renderDays(wk, inWeek, shown);
+  renderDays(wk, inWeek, shown, asWeek);
   if (REMEMBER_F) store.set(LS_FILTERS, F);
   writeHash();
 }
@@ -1006,13 +1124,15 @@ function renderFilters(inWeek) {
   document.querySelectorAll('#modeSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === F.mode));
   document.querySelectorAll('#todGrid button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === F.tod));
   $('#hidePast').checked = F.hidePast;
+  $('#showAssess').checked = F.showAssess;
+  $('#asCount').textContent = assessments.length || '';
   $('#rememberF').checked = REMEMBER_F;
   const n = activeFilterCount();
   $('#resetFilters').hidden = !n;
   $('#filterCountM').textContent = n ? `(${n})` : '';
 }
 
-function renderHero(wk, shown) {
+function renderHero(wk, shown, asWeek) {
   const cur = currentWeekIdx();
   $('#weekTitle').textContent = `Week ${wk.num}`;
   const a = new Date(wk.monday+'T12:00:00'), b = new Date(wk.sunday+'T12:00:00');
@@ -1022,7 +1142,8 @@ function renderHero(wk, shown) {
   const rel = weekIdx === cur ? '<span class="tag-yellow">This week</span>'
             : weekIdx === cur + 1 ? '<span class="tag-soft">Next week</span>'
             : weekIdx < cur ? '<span class="tag-soft">Past week</span>' : '';
-  $('#weekSub').innerHTML = `${range} ${rel} ${wk.has ? '' : '<span class="tag-soft">No classes</span>'}`;
+  $('#weekSub').innerHTML = `${range} ${rel} ${asWeek.length ? `<span class="tag-red">${asWeek.length} assessment${asWeek.length > 1 ? 's' : ''}</span>` : ''} ${wk.has ? '' : '<span class="tag-soft">No classes</span>'}`;
+  $('#stAsWrap').hidden = !asWeek.length; $('#stAs').textContent = asWeek.length;
   $('#stClasses').textContent = shown.length;
   const hrs = shown.reduce((t,s) => t + s.mins, 0) / 60;
   $('#stHours').textContent = Number.isInteger(hrs) ? hrs : hrs.toFixed(1);
@@ -1033,9 +1154,9 @@ function renderHero(wk, shown) {
   const strip = $('#weekStrip');
   strip.innerHTML = weeks.map((w,i) => {
     const d = new Date(w.monday+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-    const label = i === cur ? 'Now' : w.has ? d : (i > weeks.findLastIndex(x => x.has) ? 'No class' : 'Break');
-    const cls = ['wchip', w.has?'':'wempty', i<cur?'past':'', i===cur?'now':''].join(' ');
-    return `<button type="button" class="${cls}" data-i="${i}" ${i===weekIdx?'aria-current="true"':''} aria-label="Week ${w.num}, ${d}${w.has?'':', no classes'}"><b>${w.num}</b><span>${label}</span></button>`;
+    const label = i === cur ? 'Now' : (w.has || w.assess) ? d : (i > weeks.findLastIndex(x => x.has) ? 'No class' : 'Break');
+    const cls = ['wchip', w.has?'':'wempty', w.assess?'assess':'', i<cur?'past':'', i===cur?'now':''].join(' ');
+    return `<button type="button" class="${cls}" data-i="${i}" ${i===weekIdx?'aria-current="true"':''} aria-label="Week ${w.num}, ${d}${w.has?'':', no classes'}${w.assess?`, ${w.assess} assessment${w.assess>1?'s':''}`:''}"><b>${w.num}${w.assess?'<i class="as-dot"></i>':''}</b><span>${label}</span></button>`;
   }).join('');
   const act = strip.querySelector('[aria-current]');
   if (act) strip.scrollTo({ left: act.offsetLeft - strip.clientWidth/2 + act.clientWidth/2, behavior: 'smooth' });
@@ -1047,7 +1168,8 @@ function renderNext() {
   const next = sessions.find(s => s.startAt > now);
   const box = $('#nextBox');
   const s = live || next;
-  if (!s) { box.hidden = true; return; }
+  const asLine = nextAssessLine(now);
+  if (!s) { box.hidden = !asLine; box.classList.remove('live'); box.innerHTML = asLine ? `<div class="ic">${icon.clock}</div><div class="txt">${asLine}</div>` : ''; return; }
   box.hidden = false;
   box.classList.toggle('live', !!live);
   const where = s.mode === 'Online' ? `online on ${cap(s.platform) || 'Engageli'}` : s.room;
@@ -1057,11 +1179,20 @@ function renderNext() {
     <div class="txt">
       <div><b>${live ? 'Happening now:' : 'Your next class:'}</b> ${esc(s.moduleName)} ${esc(s.type.toLowerCase())}, ${day} at ${s.start}, ${esc(where)}</div>
       <div class="when">${live ? `Ends at ${s.end} · ` : 'Starts in '}<span class="countdown" id="countdown">${countdown(live ? s.endAt : s.startAt, !!live)}</span></div>
+      ${asLine}
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       ${s.mode==='Online' && safeUrl(s.joinUrl) ? `<a class="btn join-btn ${joinable(s)?'now':''}" href="${esc(s.joinUrl)}" target="_blank" rel="noopener">${icon.video} ${joinable(s) ? 'Join now' : 'Join link'}</a>` : ''}
       ${sIdx !== weekIdx ? `<button class="btn" type="button" data-goto="${sIdx}">Show week ${s.week}</button>` : ''}
     </div>`;
+}
+function nextAssessLine(now) {
+  const a = assessments.find(x => x.endAt > now && showAssessment(x));
+  if (!a) return '';
+  const days = Math.round((new Date(a.date + 'T00:00:00') - new Date(ymd(now) + 'T00:00:00')) / 864e5);
+  const when = days <= 0 ? 'today' : days === 1 ? 'tomorrow' : `in ${days} days`;
+  const idx = weeks.findIndex(w => w.num === a.week);
+  return `<div class="as-line">Next ${a.kind === 'Deadline' ? 'deadline' : 'assessment'}: <b>${esc(a.moduleCode)} ${esc(a.title)}</b>, ${fmtDate(a.date, { weekday: 'short', day: 'numeric', month: 'short' })}${a.due ? ` by ${a.due}` : ''} · ${when}${idx !== weekIdx ? `<button type="button" data-goto="${idx}">View week ${a.week}</button>` : ''}</div>`;
 }
 function countdown(target, isLive) {
   let m = Math.max(0, Math.round((target - new Date()) / 60000));
@@ -1071,16 +1202,16 @@ function countdown(target, isLive) {
   return isLive ? `${txt} left` : txt;
 }
 
-function renderDays(wk, inWeek, shown) {
+function renderDays(wk, inWeek, shown, asWeek) {
   const wrap = $('#daysWrap');
-  if (!inWeek.length) {
+  if (!inWeek.length && !asWeek.length) {
     const nextIdx = weeks.findIndex((w,i) => i > weekIdx && w.has);
     wrap.innerHTML = `<div class="panel empty">${icon.coffee}<div class="big">No classes this week</div>
       <p>Week ${wk.num} is a break in the Group A timetable.</p>
       ${nextIdx >= 0 ? `<button class="btn dark" type="button" data-goto="${nextIdx}">Go to week ${weeks[nextIdx].num}</button>` : ''}</div>`;
     return;
   }
-  if (!shown.length) {
+  if (!shown.length && !asWeek.length) {
     wrap.innerHTML = `<div class="panel empty">${icon.filter}<div class="big">No classes match your filters</div>
       <p>${inWeek.length} class${inWeek.length===1?' is':'es are'} hidden this week.</p>
       <button class="btn dark" type="button" id="resetEmpty">Reset filters</button></div>`;
@@ -1089,14 +1220,46 @@ function renderDays(wk, inWeek, shown) {
   const now = new Date(), today = ymd(now);
   const nextUp = sessions.find(s => s.startAt > now && matches(s));
   const byDay = {};
-  shown.forEach(s => (byDay[s.date] ||= []).push(s));
+  [...asWeek, ...shown].forEach(s => (byDay[s.date] ||= []).push(s));
+  Object.values(byDay).forEach(l => l.sort((a, b) => (a.isAssess ? a.sortKey : a.start).localeCompare(b.isAssess ? b.sortKey : b.start)));
   wrap.innerHTML = `<div class="days">${Object.keys(byDay).sort().map(date => `
-    <section class="day ${date===today?'today':''}" aria-label="${fmtDate(date,{weekday:'long',day:'numeric',month:'long'})}">
+    <section class="day ${date===today?'today':''} ${byDay[date].some(x => x.isAssess) ? 'has-assess' : ''}" aria-label="${fmtDate(date,{weekday:'long',day:'numeric',month:'long'})}">
       <h3>${fmtDate(date,{weekday:'short'})} <span>${fmtDate(date,{day:'numeric',month:'short'})}</span>${date===today?'<span class="today-tag">Today</span>':''}</h3>
-      ${byDay[date].map(s => card(s, now, nextUp)).join('')}
+      ${byDay[date].map(s => s.isAssess ? assessCard(s, now) : card(s, now, nextUp)).join('')}
     </section>`).join('')}</div>`;
 }
 
+const durLabel = m => m ? durText(m).replace(' h', ' hr') : '';
+function assessCard(a, now) {
+  const past = a.endAt <= now;
+  const days = Math.round((new Date(a.date + 'T00:00:00') - new Date(ymd(now) + 'T00:00:00')) / 864e5);
+  const when = past ? '<span class="as-when done">Done</span>' : `<span class="as-when">${days <= 0 ? 'Today' : days === 1 ? 'Tomorrow' : `In ${days} days`}</span>`;
+  const time = a.due ? `<b>${a.due}</b><span>deadline</span>`
+    : a.start ? `<b>${a.start}</b><span>${a.durationMins ? `${durLabel(a.durationMins)}, until ${new Date(a.endAt).toTimeString().slice(0, 5)}` : ''}</span>`
+    : `<b style="font-size:22px">Time TBC</b><span>${a.durationMins ? durLabel(a.durationMins) + ' assessment' : ''}</span>`;
+  const id = `a-${String(a.id).replace(/\W/g, '')}`;
+  return `<article class="card assess ${past ? 'past' : ''}">
+    <div class="card-h"><span>${esc(a.moduleCode)}</span>${when}<span class="type" style="margin-left:8px">${a.kind === 'Deadline' ? 'Deadline' : 'Assessment'}</span></div>
+    <div class="card-b">
+      <div class="time">${time}</div>
+      <h4>${esc(a.title)}</h4>
+      <div class="meta">${icon.cal}<span>${esc(a.moduleName)}</span></div>
+      ${a.location ? `<div class="meta">${icon.pin}<span>${esc(a.location)}</span></div>` : ''}
+      ${a.detail ? `<div class="meta">${icon.note}<span>${esc(a.detail)}</span></div>` : ''}
+      <div class="card-f">
+        <span class="badge assess">${a.kind === 'Deadline' ? 'Submission' : 'Timed assessment'}</span>
+        <button class="details-btn" type="button" aria-expanded="false" aria-controls="${id}" style="color:var(--as-ink)">Details ${icon.chev}</button>
+      </div>
+      <div class="more" id="${id}">
+        <dl>
+          <dt>When</dt><dd>${fmtDate(a.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${a.due ? `, before ${a.due} (UK time)` : a.start ? `, ${a.start}` : ', time to be confirmed'}</dd>
+          <dt>Teaching week</dt><dd>Week ${a.week}</dd>
+        </dl>
+        <div class="acts"><button class="btn sm" type="button" data-ics-a="${esc(a.id)}">${icon.cal} Add to calendar</button></div>
+      </div>
+    </div>
+  </article>`;
+}
 function card(s, now, nextUp) {
   const st = styleOf[s.moduleCode];
   const live = s.startAt <= now && s.endAt > now, past = s.endAt <= now, isNext = nextUp === s;
@@ -1143,12 +1306,13 @@ $('#prevWeek').onclick = () => go(weekIdx - 1);
 $('#nextWeek').onclick = () => go(weekIdx + 1);
 $('#todayBtnM').onclick = () => go(currentWeekIdx());
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-i],[data-goto],[data-type],[data-ics],.details-btn,#resetEmpty');
+  const t = e.target.closest('[data-i],[data-goto],[data-type],[data-ics],[data-ics-a],.details-btn,#resetEmpty');
   if (!t) return;
   if (t.dataset.i) go(+t.dataset.i);
   else if (t.dataset.goto) go(+t.dataset.goto);
   else if (t.dataset.type) { const v = t.dataset.type; F.types = F.types.includes(v) ? F.types.filter(x => x !== v) : [...F.types, v]; render(); }
   else if (t.dataset.ics) downloadIcs(sessions.find(s => String(s.id) === t.dataset.ics));
+  else if (t.dataset.icsA) downloadAssessIcs(assessments.find(a => String(a.id) === t.dataset.icsA));
   else if (t.id === 'resetEmpty') resetFilters();
   else if (t.classList.contains('details-btn')) {
     const open = t.getAttribute('aria-expanded') !== 'true';
@@ -1164,6 +1328,7 @@ $('#moduleList').addEventListener('change', e => {
 $('#modeSeg').onclick = e => { const b = e.target.closest('button'); if (b) { F.mode = b.dataset.v; render(); } };
 $('#todGrid').onclick = e => { const b = e.target.closest('button'); if (b) { F.tod = b.dataset.v; render(); } };
 $('#hidePast').onchange = e => { F.hidePast = e.target.checked; render(); };
+$('#showAssess').onchange = e => { F.showAssess = e.target.checked; render(); };
 $('#rememberF').onchange = e => {
   REMEMBER_F = e.target.checked;
   if (REMEMBER_F) store.set(LS_FILTERS, F); else store.set(LS_FILTERS, { off: true }); // only the choice itself is kept
@@ -1213,6 +1378,23 @@ function downloadIcs(s) {
     'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], {type:'text/calendar'})), download: `${s.moduleCode}-${s.date}.ics` });
   document.body.appendChild(a); a.click(); a.remove();
+}
+
+function downloadAssessIcs(a) {
+  const e = v => String(v ?? '').replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const d = a.date.replace(/-/g, ''), t = a.due || a.start;
+  const endT = a.due ? a.due : a.start && a.durationMins ? new Date(a.endAt).toTimeString().slice(0, 5) : t;
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//timetable//EN','BEGIN:VEVENT',
+    `UID:${a.id}@timetable-assessment`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')}`,
+    ...(t ? [`DTSTART;TZID=Europe/London:${d}T${t.replace(':','')}00`, `DTEND;TZID=Europe/London:${d}T${endT.replace(':','')}00`]
+          : [`DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${addDays(a.date, 1).replace(/-/g, '')}`]),
+    `SUMMARY:${e(`${a.kind === 'Deadline' ? 'DEADLINE' : 'ASSESSMENT'} ${a.moduleCode} – ${a.title}`)}`,
+    ...(a.location ? [`LOCATION:${e(a.location)}`] : []),
+    `DESCRIPTION:${e([a.moduleName, a.detail, a.durationMins ? durLabel(a.durationMins) : ''].filter(Boolean).join('\n'))}`,
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Assessment reminder','TRIGGER:-P2D','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: `${a.moduleCode}-${a.id}.ics` });
+  document.body.appendChild(link); link.click(); link.remove();
 }
 
 /* ============ Session + sign-in gate ============ */
@@ -1279,6 +1461,161 @@ function bindGate() {
   };
 }
 
+/* ============ Reminders ============ */
+const REM_KEY = 'tt.reminders';
+const REM_DEFAULT = { classes: true, lead: 15, deadlines: true, notify: false, fired: {} };
+let REM = Object.assign({}, REM_DEFAULT, store.get(REM_KEY) || {});
+REM.fired = REM.fired || {};
+function saveRem() {
+  const cutoff = Date.now() - 21 * 864e5;
+  for (const k in REM.fired) if (REM.fired[k] < cutoff) delete REM.fired[k];
+  store.set(REM_KEY, REM);
+}
+function fireOnce(key, fn) {
+  const latest = store.get(REM_KEY); // another open tab may already have shown it
+  if (REM.fired[key] || (latest && latest.fired && latest.fired[key])) { REM.fired[key] = REM.fired[key] || latest.fired[key]; return; }
+  REM.fired[key] = Date.now(); saveRem(); fn();
+}
+const daysUntil = date => Math.round((new Date(date + 'T00:00:00') - new Date(ymd(new Date()) + 'T00:00:00')) / 864e5);
+const notifSupported = () => 'Notification' in window;
+function checkReminders() {
+  if (!me || !sessions.length) return;
+  const now = new Date();
+  if (REM.classes) for (const s of sessions) {
+    if (!F.modules.includes(s.moduleCode)) continue;
+    const ms = s.startAt - now;
+    if (ms > 0 && ms <= REM.lead * 60000) fireOnce(`c:${s.id}:${s.date}:soon`, () => alertClass(s, Math.max(1, Math.round(ms / 60000))));
+    else if (ms <= 0 && -ms < 5 * 60000 && s.endAt > now) fireOnce(`c:${s.id}:${s.date}:now`, () => alertClass(s, 0));
+  }
+  if (REM.deadlines) {
+    const due = [];
+    for (const a of assessments) {
+      if (a.endAt <= now || !F.modules.includes(a.moduleCode)) continue;
+      const d = daysUntil(a.date), th = [0, 1, 2, 7].find(t => d <= t);
+      if (th === undefined) continue;
+      if (!REM.fired[`a:${a.id}:${th}`]) due.push([a, d, th]);
+    }
+    if (due.length > 2) fireOnce(`a:batch:${due.map(x => x[0].id + x[2]).join(',')}`, () => { due.forEach(([a, , th]) => { REM.fired[`a:${a.id}:${th}`] = Date.now(); }); saveRem(); alertAssessBatch(due); });
+    else due.forEach(([a, d, th]) => fireOnce(`a:${a.id}:${th}`, () => alertAssess(a, d)));
+  }
+  updateTitleBadge();
+}
+const whenText = d => d <= 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`;
+function alertClass(s, mins) {
+  const where = s.mode === 'Online' ? `Online on ${cap(s.platform) || 'Engageli'}` : (s.room || 'Room to be confirmed');
+  const title = mins ? `${s.moduleName} ${s.type.toLowerCase()} starts in ${mins} min` : `${s.moduleName} ${s.type.toLowerCase()} is starting now`;
+  const body = `${s.start}–${s.end} · ${where}`;
+  const join = s.mode === 'Online' && safeUrl(s.joinUrl) ? s.joinUrl : '';
+  showAlert({ kind: 'class' + (mins ? '' : ' now'), label: mins ? 'Next class' : 'Class starting', title, body,
+    actions: [join && `<a class="btn sm ${mins ? '' : 'dark'} join-btn" href="${esc(join)}" target="_blank" rel="noopener">${icon.video} Join</a>`,
+              `<button class="btn sm" type="button" data-goto-week="${s.week}">View</button>`] });
+  systemNotify(title, body, `c:${s.id}`, join);
+}
+function alertAssess(a, d) {
+  const when = a.due ? `${whenText(d)} by ${a.due}` : a.start ? `${whenText(d)} at ${a.start}` : `${whenText(d)} (time TBC)`;
+  const title = `${a.kind === 'Deadline' ? 'Deadline' : 'Assessment'} ${when}`;
+  const body = `${a.moduleCode} ${a.title} · ${fmtDate(a.date, { weekday: 'short', day: 'numeric', month: 'short' })}`;
+  showAlert({ kind: 'assess', label: a.kind === 'Deadline' ? 'Deadline reminder' : 'Assessment reminder', title, body,
+    actions: [`<button class="btn sm" type="button" data-goto-week="${a.week}">View</button>`] });
+  systemNotify(title, body, `a:${a.id}`);
+}
+function alertAssessBatch(list) {
+  const body = list.map(([a, d]) => `${a.moduleCode} ${a.title}: ${whenText(d)}${a.due ? ` by ${a.due}` : ''}`).join('<br>');
+  showAlert({ kind: 'assess', label: 'Upcoming assessments', title: `${list.length} assessments in the next week`, body, html: true,
+    actions: [`<button class="btn sm" type="button" data-goto-week="${list[0][0].week}">View</button>`] });
+  systemNotify(`${list.length} assessments in the next week`, list.map(([a, d]) => `${a.moduleCode}: ${whenText(d)}`).join(', '), 'a:batch');
+}
+let unread = 0;
+function showAlert({ kind, label, title, body, actions = [], html = false }) {
+  const box = $('#alerts');
+  while (box.children.length >= 3) box.firstElementChild.remove();
+  const el = document.createElement('div');
+  el.className = 'alert ' + kind; el.setAttribute('role', 'alert');
+  el.innerHTML = `<div class="ah">${kind.startsWith('assess') ? icon.cal : icon.bell} ${esc(label)}<button type="button" aria-label="Dismiss">×</button></div>
+    <div class="at">${esc(title)}</div><div class="ab">${html ? body : esc(body)}</div>
+    <div class="aa">${actions.filter(Boolean).join('')}<button class="btn sm" type="button" data-dismiss>Dismiss</button></div>`;
+  const close = () => { el.remove(); unread = Math.max(0, unread - 1); updateTitleBadge(); };
+  el.querySelector('.ah button').onclick = close;
+  el.querySelector('[data-dismiss]').onclick = close;
+  el.querySelectorAll('[data-goto-week]').forEach(b => b.onclick = () => { const i = weeks.findIndex(w => w.num === +b.dataset.gotoWeek); if (i >= 0) go(i); close(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  el.querySelectorAll('a.join-btn').forEach(a => a.addEventListener('click', close));
+  box.appendChild(el); unread++; updateTitleBadge();
+}
+const BASE_TITLE = 'BSc (Hons) Computer Science - Group A - Time Table';
+function updateTitleBadge() { if (me) document.title = (unread ? `(${unread}) ` : '') + BASE_TITLE; }
+function systemNotify(title, body, tag, url) {
+  if (!REM.notify || !notifSupported() || Notification.permission !== 'granted') return;
+  try {
+    const n = new Notification(title, { body, tag, icon: document.querySelector('link[rel=icon]')?.href });
+    n.onclick = () => { window.focus(); if (url) window.open(url, '_blank', 'noopener'); n.close(); };
+  } catch {}
+}
+function renderRemDlg() {
+  $('#remClasses').checked = REM.classes; $('#remDeadlines').checked = REM.deadlines;
+  $('#remLead').value = String(REM.lead); $('#remLeadTxt').textContent = REM.lead;
+  const st = $('#notifState'), btn = $('#notifBtn');
+  if (!notifSupported()) { st.textContent = 'Not supported'; st.className = 'notif-state off'; btn.hidden = true; }
+  else if (Notification.permission === 'denied') { st.textContent = 'Blocked'; st.className = 'notif-state off'; btn.hidden = true; }
+  else if (REM.notify && Notification.permission === 'granted') { st.textContent = 'On'; st.className = 'notif-state on'; btn.hidden = false; btn.textContent = 'Turn off'; btn.classList.remove('dark'); }
+  else { st.textContent = 'Off'; st.className = 'notif-state'; btn.hidden = false; btn.textContent = 'Turn on'; btn.classList.add('dark'); }
+  $('#remDot').hidden = !(REM.classes || REM.deadlines);
+}
+function bindReminders() {
+  const dlg = $('#remDlg');
+  $('#remBtn').onclick = () => { renderRemDlg(); dlg.showModal(); };
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+  $('#remClasses').onchange = e => { REM.classes = e.target.checked; saveRem(); renderRemDlg(); };
+  $('#remDeadlines').onchange = e => { REM.deadlines = e.target.checked; saveRem(); renderRemDlg(); };
+  $('#remLead').onchange = e => { REM.lead = +e.target.value; saveRem(); renderRemDlg(); };
+  $('#notifBtn').onclick = async () => {
+    if (REM.notify && Notification.permission === 'granted') { REM.notify = false; saveRem(); return renderRemDlg(); }
+    let perm = Notification.permission;
+    if (perm === 'default') { try { perm = await Notification.requestPermission(); } catch {} }
+    REM.notify = perm === 'granted'; saveRem(); renderRemDlg();
+    toast(REM.notify ? 'Pop-up notifications are on.' : 'Notifications are blocked. You can allow them in your browser\'s site settings.');
+  };
+  $('#remTest').onclick = () => {
+    const s = sessions.find(x => x.startAt > new Date()) || sessions[0];
+    dlg.close();
+    if (s) alertClass(s, REM.lead);
+  };
+  $('#icsAll').onclick = downloadAllIcs;
+  renderRemDlg();
+}
+function downloadAllIcs() {
+  const e = v => String(v ?? '').replace(/[\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const dt = (d, t) => d.replace(/-/g, '') + 'T' + t.replace(':', '') + '00';
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const alarm = (trig, text) => ['BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${e(text)}`, `TRIGGER:${trig}`, 'END:VALARM'];
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//timetable//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Group A timetable', 'X-WR-TIMEZONE:Europe/London',
+    'BEGIN:VTIMEZONE', 'TZID:Europe/London', 'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0000', 'TZOFFSETTO:+0100', 'TZNAME:BST', 'DTSTART:19700329T010000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
+    'BEGIN:STANDARD', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0000', 'TZNAME:GMT', 'DTSTART:19701025T020000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD', 'END:VTIMEZONE'];
+  for (const s of sessions) {
+    const join = s.mode === 'Online' && safeUrl(s.joinUrl) ? s.joinUrl : '';
+    const loc = join || [s.room, s.building].filter(Boolean).join(', ');
+    L.push('BEGIN:VEVENT', `UID:${s.id}@timetable`, `DTSTAMP:${stamp}`, `DTSTART;TZID=Europe/London:${dt(s.date, s.start)}`, `DTEND;TZID=Europe/London:${dt(s.date, s.end)}`,
+      `SUMMARY:${e(`${s.moduleCode} ${s.type} – ${s.moduleName}`)}`, `LOCATION:${e(loc)}`, ...(join ? [`URL:${join}`] : []),
+      `DESCRIPTION:${e(`${s.activity}${join ? `\nJoin: ${join}` : ''}`)}`, ...alarm(`-PT${REM.lead}M`, `${s.moduleCode} ${s.type} in ${REM.lead} min`), 'END:VEVENT');
+  }
+  for (const a of assessments) {
+    const t = a.due || a.start;
+    const endT = a.due ? a.due : a.start && a.durationMins ? new Date(a.endAt).toTimeString().slice(0, 5) : t;
+    L.push('BEGIN:VEVENT', `UID:${a.id}@timetable-assessment`, `DTSTAMP:${stamp}`,
+      ...(t ? [`DTSTART;TZID=Europe/London:${dt(a.date, t)}`, `DTEND;TZID=Europe/London:${dt(a.date, endT)}`]
+            : [`DTSTART;VALUE=DATE:${a.date.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${addDays(a.date, 1).replace(/-/g, '')}`]),
+      `SUMMARY:${e(`${a.kind === 'Deadline' ? 'DEADLINE' : 'ASSESSMENT'} ${a.moduleCode} – ${a.title}`)}`,
+      ...(a.location ? [`LOCATION:${e(a.location)}`] : []),
+      `DESCRIPTION:${e([a.moduleName, a.detail, a.durationMins ? durLabel(a.durationMins) : '', t ? '' : 'Time to be confirmed'].filter(Boolean).join('\n'))}`,
+      ...alarm('-P7D', `${a.moduleCode} ${a.title} in 7 days`), ...alarm('-P1D', `${a.moduleCode} ${a.title} tomorrow`),
+      ...(t ? alarm('-PT2H', `${a.moduleCode} ${a.title} in 2 hours`) : []), 'END:VEVENT');
+  }
+  L.push('END:VCALENDAR');
+  const fold = l => { const out = []; while (l.length > 74) { out.push(l.slice(0, 74)); l = ' ' + l.slice(74); } out.push(l); return out.join('\r\n'); };
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([L.map(fold).join('\r\n') + '\r\n'], { type: 'text/calendar' })), download: 'group-a-timetable.ics' });
+  document.body.appendChild(a); a.click(); a.remove();
+  toast(`Calendar file downloaded: ${sessions.length} classes and ${assessments.length} assessments with reminders.`);
+}
+
 function enterApp() {
   $('#gate').hidden = true; $('#app').hidden = false;
   document.title = 'BSc (Hons) Computer Science - Group A - Time Table';
@@ -1288,7 +1625,8 @@ function enterApp() {
   $('#openUpdate').hidden = me.role !== 'admin';
   source = 'published';
   prepare(); readHash(); render();
-  if (!booted) { booted = true; bindUpdateDialog(); startClock(); bindAppChrome(); }
+  if (!booted) { booted = true; bindUpdateDialog(); startClock(); bindAppChrome(); bindReminders(); }
+  setTimeout(checkReminders, 1200);
   if (me.role === 'admin') setupAdmin(); else { $('#adminPortal').hidden = true; $('#adminLocked').hidden = false; }
 }
 function bindAppChrome() {
@@ -1338,6 +1676,7 @@ async function importFile(file) {
     const next = JSON.parse(await file.text());
     if (!valid(next)) throw new Error('This file is not a timetable export.');
     dropLecturers(next.sessions);
+    if (!Array.isArray(next.assessments)) next.assessments = (A.data && A.data.assessments) || data.assessments || []; // keep hand-entered assessments
     const key = s => `${s.date} ${s.start} ${s.moduleCode} ${s.type}`;
     const sig = s => `${s.end}|${s.room}|${s.mode}|${s.lecturerChanged ? 1 : 0}`;
     const before = new Map(data.sessions.map(s => [key(s), sig(s)]));
@@ -1369,6 +1708,7 @@ function startClock() {
     $('#todayLabel').textContent = 'Today is ' + new Date().toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
     const cd = $('#countdown');
     if (cd) renderNext();
+    checkReminders();
   };
   tick();
   setInterval(() => { tick(); }, 30000);
@@ -1376,6 +1716,7 @@ function startClock() {
   setInterval(() => { if (!document.querySelector('dialog[open]') && !document.querySelector('.more.open') && document.activeElement?.tagName !== 'INPUT') render(); }, 60000);
   // When the tab comes back into view, check whether a newer timetable was published.
   document.addEventListener('visibilitychange', async () => {
+    if (!document.hidden) checkReminders();
     if (document.hidden || !me || A.changes.length) return;
     try {
       const fresh = await fetchVault();
@@ -1425,7 +1766,7 @@ async function setupAdmin() {
 const RETAIN_DAYS = 30, DAY = 864e5;
 const overdue = p => p.status === 'blocked' && p.blockedAt && !p.pending && (Date.now() - Date.parse(p.blockedAt)) > RETAIN_DAYS * DAY;
 function courseEnded() {
-  const last = sessions.reduce((m, s) => s.endAt > m ? s.endAt : m, new Date(0));
+  const last = [...sessions, ...assessments].reduce((m, s) => s.endAt > m ? s.endAt : m, new Date(0));
   return sessions.length && Date.now() - last > RETAIN_DAYS * DAY ? last : null;
 }
 function renderRetention() {
@@ -1454,6 +1795,47 @@ function renderRetention() {
     };
   } else bar.hidden = true;
 }
+/* ---- Assessments editor ---- */
+function applyDraft(next, text) {
+  A.data = next; data = next; source = 'preview'; prepare(); render(); mark(text, false);
+}
+function renderAsAdmin() {
+  const list = (A.data && A.data.assessments || []).slice().sort((a, b) => (a.date + (a.due || a.start || '')).localeCompare(b.date + (b.due || b.start || '')));
+  $('#asAdminCount').textContent = list.length || '';
+  $('#asList').innerHTML = list.length ? list.map(a => `<div class="arow">
+      <div class="grow"><b>${esc(a.moduleCode)} · ${esc(a.title)}</b>
+      <small>${fmtDate(a.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}${a.due ? ` · due ${a.due}` : a.start ? ` · ${a.start}` : ' · time TBC'}${a.durationMins ? ` · ${durLabel(a.durationMins)}` : ''}${a.location ? ` · ${esc(a.location)}` : ''}</small></div>
+      <button class="abtn danger" type="button" data-as-del="${esc(a.id)}">${ico.trash} Remove</button></div>`).join('')
+    : '<div class="empty-users">No assessments yet.</div>';
+  const sel = $('#asModule');
+  if (!sel.options.length) sel.innerHTML = data.modules.map(m => `<option value="${esc(m.code)}">${esc(m.code)} · ${esc(m.name)}</option>`).join('');
+}
+function bindAsAdmin() {
+  $('#asKind').onchange = () => { $('#asTimeLbl').textContent = $('#asKind').value === 'Deadline' ? 'Due time (optional)' : 'Start time (optional)'; };
+  $('#asList').addEventListener('click', async e => {
+    const b = e.target.closest('[data-as-del]'); if (!b) return;
+    const a = A.data.assessments.find(x => String(x.id) === b.dataset.asDel); if (!a) return;
+    if (!await confirmBox('Remove assessment?', `${a.moduleCode} ${a.title} will be removed from the timetable when you publish.`, 'Remove', true)) return;
+    applyDraft({ ...A.data, assessments: A.data.assessments.filter(x => x !== a) }, `Remove assessment "${a.moduleCode} ${a.title}"`);
+  });
+  $('#asForm').onsubmit = e => {
+    e.preventDefault();
+    const err = $('#asErr'); err.classList.remove('show');
+    const fail = m => { err.textContent = m; err.classList.add('show'); };
+    const kind = $('#asKind').value, title = $('#asTitle').value.trim(), date = $('#asDate').value, time = $('#asTime').value;
+    const dur = parseInt($('#asDur').value, 10);
+    if (!title) return fail('Enter a title.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return fail('Choose a date.');
+    const a = { id: `as-${Date.now().toString(36)}`, moduleCode: $('#asModule').value, title, kind, date };
+    if (time) a[kind === 'Deadline' ? 'due' : 'start'] = time;
+    if (dur > 0) a.durationMins = dur;
+    if ($('#asLoc').value.trim()) a.location = $('#asLoc').value.trim();
+    if ($('#asDetail').value.trim()) a.detail = $('#asDetail').value.trim();
+    applyDraft({ ...A.data, assessments: [...(A.data.assessments || []), a] }, `Add assessment "${a.moduleCode} ${title}"`);
+    ['#asTitle', '#asDate', '#asTime', '#asDur', '#asLoc', '#asDetail'].forEach(x => $(x).value = '');
+    toast('Assessment added. Publish to share it.');
+  };
+}
 function mark(text, rekey = true) { A.changes.push(text); if (rekey) A.rekey = true; renderAdmin(); }
 
 function renderAdmin() {
@@ -1470,6 +1852,7 @@ function renderAdmin() {
   $('#publishBtn').textContent = A.changes.length ? `Publish ${A.changes.length} change${A.changes.length === 1 ? '' : 's'}` : 'Published';
 
   renderRetention();
+  renderAsAdmin();
   const q = A.q.trim().toLowerCase();
   const list = A.people.filter(p => !q || p.username.includes(q))
     .sort((a, b) => (b.role === 'admin') - (a.role === 'admin') || a.username.localeCompare(b.username));
@@ -1530,6 +1913,7 @@ async function copyText(t, msg) {
 
 function bindAdmin() {
   A.bound = true;
+  bindAsAdmin();
   $('#credDlg').addEventListener('click', e => { if (e.target === $('#credDlg') || e.target.closest('[data-close]')) $('#credDlg').close(); });
   ['#cUser', '#cPass'].forEach(sel => $(sel).addEventListener('input', () => $('#createErr').classList.remove('show')));
   $('#cGen').onclick = () => { $('#cPass').value = Vault.generatePassword(); $('#cPass').type = 'text'; };
