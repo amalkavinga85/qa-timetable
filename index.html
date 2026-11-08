@@ -1111,7 +1111,7 @@ function card(s, now, nextUp) {
       <div class="more" id="${id}">
         <dl>
           <dt>Activity</dt><dd>${esc(s.activity)}</dd>
-          <dt>Teaching week</dt><dd>Week ${s.week}${s.termWeek != null && s.termWeek !== s.week ? ` <span style="color:var(--muted);font-weight:500">(TermTime week ${s.termWeek})</span>` : ''}</dd>
+          <dt>Teaching week</dt><dd>Week ${s.week}</dd>
           <dt>When</dt><dd>${fmtDate(s.date,{weekday:'long',day:'numeric',month:'long'})}, ${s.start}–${s.end}</dd>
           ${s.building ? `<dt>Address</dt><dd>${esc(s.building)}</dd>` : ''}
           ${s.mode==='Online' ? `<dt>Join link</dt><dd>${safeUrl(s.joinUrl) ? `<a href="${esc(s.joinUrl)}" target="_blank" rel="noopener">${esc(s.joinUrl.replace('https://',''))}</a>` : 'See the TermTime portal'}</dd>` : ''}
