@@ -1,6 +1,25 @@
 // Turns the raw TermTime schedule response into the clean timetable.json format.
 // Kept identical to the copy inside refresh-from-portal.js.
 // Usage: node scripts/transform.mjs raw.json > timetable.json   (raw = {acts?, MOAs, MOA_ST, Es, ActRooms} + rooms + modules)
+// Lecturer names are not kept (data minimisation). Before dropping them, flag one-off sessions
+// taught by someone other than the usual lecturer, so the site can still say "different lecturer".
+function dropLecturers(sessions) {
+  const clean = n => String(n).replace(/\s*\(\d+\)\s*$/, '');
+  const sig = s => (s.staff || []).map(clean).sort().join('|');
+  const dow = d => new Date(d + 'T12:00:00Z').getUTCDay();
+  const byAct = {};
+  sessions.forEach(s => (byAct[s.activityId] = byAct[s.activityId] || []).push(s));
+  const groups = Object.values(byAct), regular = groups.filter(g => g.length > 2);
+  groups.filter(g => g.length <= 2).flat().forEach(s => {
+    if (!Array.isArray(s.staff)) return;
+    const base = regular.find(g => g[0].moduleCode === s.moduleCode && g[0].type === s.type &&
+      dow(g[0].date) === dow(s.date) && !g.some(x => x.date === s.date));
+    if (base && Array.isArray(base[0].staff) && sig(base[0]) !== sig(s)) s.lecturerChanged = true;
+  });
+  sessions.forEach(s => { delete s.staff; });
+  return sessions;
+}
+
 export function toTimetable(j, R, M, cfg) {
     const DAYS = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const pad = n => String(n).padStart(2, '0');
@@ -27,7 +46,7 @@ export function toTimetable(j, R, M, cfg) {
       const a = acts.get(e.a);
       const dt = new Date(base); dt.setUTCDate(dt.getUTCDate() + (e.w - 1) * 7 + (e.d - 1));
       return {
-        id: e.id ?? `${e.a}-${e.w}`, activityId: e.a, week: e.w,
+        id: e.id ?? `${e.a}-${e.w}`, activityId: e.a, termWeek: e.w,
         date: dt.toISOString().slice(0, 10), day: DAYS[e.d],
         start: slot(e.h), end: slot(e.h + a.slots),
         moduleCode: a.moduleCode, moduleName: a.moduleName, type: a.type, activity: a.activity,
@@ -36,6 +55,11 @@ export function toTimetable(j, R, M, cfg) {
         room: a.room, building: a.building, staff: a.staff,
       };
     }).sort((x, y) => (x.date + x.start).localeCompare(y.date + y.start));
+    // Teaching weeks: the Monday–Sunday week of the first class is week 1 (TermTime's own number is kept as termWeek).
+    const monday = d => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() - (x.getUTCDay() + 6) % 7); return x; };
+    const firstMonday = sessions.length ? monday(sessions[0].date) : null;
+    sessions.forEach(s => { s.week = Math.round((monday(s.date) - firstMonday) / 6048e5) + 1; });
+    dropLecturers(sessions);
     const lastChanged = [...acts.values()].map(a => a.updated).sort().pop();
     return {
       course: cfg.COURSE, group: cfg.GROUP, source: 'TermTime',

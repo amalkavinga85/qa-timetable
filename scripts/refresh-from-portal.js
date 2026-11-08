@@ -5,12 +5,12 @@
  *   1. Sign in at https://ttportalqalive.com and open your schedule page.
  *   2. Open the browser DevTools console (F12 -> Console).
  *   3. Paste this whole file and press Enter.
- *   4. A fresh timetable.json downloads. Replace the one in your repo and push.
+ *   4. A fresh timetable.json downloads. Load it in the site's Update timetable dialog
+ *      (admins only) and press Publish. Never upload the plain file to GitHub.
  *
  * It only runs inside your signed-in session and uses the same requests the
- * portal page itself makes. Other students' IDs are left out, because the
- * output is meant for a public GitHub Pages site. Online classes include their
- * Engageli join link.
+ * portal page itself makes. Other students' IDs and lecturer names are left out
+ * (data minimisation); online classes keep their Engageli join link.
  */
 (async () => {
   const COURSE = 'BSc (Hons) Computer Science';
@@ -36,6 +36,25 @@
   console.log(`timetable.json: ${out.sessions.length} sessions, last changed ${out.lastChanged}`);
 
   // Same logic as scripts/transform.mjs
+  // Lecturer names are not kept (data minimisation). Before dropping them, flag one-off sessions
+  // taught by someone other than the usual lecturer, so the site can still say "different lecturer".
+  function dropLecturers(sessions) {
+    const clean = n => String(n).replace(/\s*\(\d+\)\s*$/, '');
+    const sig = s => (s.staff || []).map(clean).sort().join('|');
+    const dow = d => new Date(d + 'T12:00:00Z').getUTCDay();
+    const byAct = {};
+    sessions.forEach(s => (byAct[s.activityId] = byAct[s.activityId] || []).push(s));
+    const groups = Object.values(byAct), regular = groups.filter(g => g.length > 2);
+    groups.filter(g => g.length <= 2).flat().forEach(s => {
+      if (!Array.isArray(s.staff)) return;
+      const base = regular.find(g => g[0].moduleCode === s.moduleCode && g[0].type === s.type &&
+        dow(g[0].date) === dow(s.date) && !g.some(x => x.date === s.date));
+      if (base && Array.isArray(base[0].staff) && sig(base[0]) !== sig(s)) s.lecturerChanged = true;
+    });
+    sessions.forEach(s => { delete s.staff; });
+    return sessions;
+  }
+
   function toTimetable(j, R, M, cfg) {
     const DAYS = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const pad = n => String(n).padStart(2, '0');
@@ -75,6 +94,7 @@
     const monday = d => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() - (x.getUTCDay() + 6) % 7); return x; };
     const firstMonday = sessions.length ? monday(sessions[0].date) : null;
     sessions.forEach(s => { s.week = Math.round((monday(s.date) - firstMonday) / 6048e5) + 1; });
+    dropLecturers(sessions);
     const lastChanged = [...acts.values()].map(a => a.updated).sort().pop();
     return {
       course: cfg.COURSE, group: cfg.GROUP, source: 'TermTime',
