@@ -1,0 +1,46 @@
+// Turns the raw TermTime schedule response into the clean timetable.json format.
+// Kept identical to the copy inside refresh-from-portal.js.
+// Usage: node scripts/transform.mjs raw.json > timetable.json   (raw = {acts?, MOAs, MOA_ST, Es, ActRooms} + rooms + modules)
+export function toTimetable(j, R, M, cfg) {
+    const DAYS = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const pad = n => String(n).padStart(2, '0');
+    const slot = s => `${pad(Math.floor(s / 4))}:${pad((s % 4) * 15)}`; // 15-min slots from midnight
+    const mine = new Set(j.MOA_ST.map(x => x.id));
+    const acts = new Map();
+    // Classes only: assessments, exams and deadlines are never included.
+    const isAssessment = m => /\b(exam|assess\w*|asmt|ae\d+|coursework|deadline|submission|viva)\b/i.test(m.n || '');
+    for (const m of j.MOAs.filter(m => mine.has(m.id) && !isAssessment(m))) {
+      const mo = M.find(x => x.id === m.moid) || {};
+      const rid = ((j.ActRooms || []).find(x => x.a === m.id) || {}).r;
+      const room = R.find(x => x.id === rid);
+      acts.set(m.id, {
+        moduleCode: mo.c, moduleName: mo.n, activity: m.n,
+        type: m.sc === 1 ? 'Lecture' : m.sc === 3 ? 'Seminar' : 'Other',
+        slots: m.d, online: !!m.v, platform: m.user1 || null,
+        joinUrl: /^https:\/\//.test(m.user4 || '') ? m.user4 : (m.murl || null),
+        room: room ? room.n : null, building: room ? room.bn : null,
+        staff: j.MOA_ST.filter(x => x.id === m.id).map(x => x.sn), updated: m.upd,
+      });
+    }
+    const base = new Date(cfg.TERM_WEEK1_MONDAY + 'T12:00:00Z');
+    const sessions = j.Es.filter(e => acts.has(e.a)).map(e => {
+      const a = acts.get(e.a);
+      const dt = new Date(base); dt.setUTCDate(dt.getUTCDate() + (e.w - 1) * 7 + (e.d - 1));
+      return {
+        id: e.id ?? `${e.a}-${e.w}`, activityId: e.a, week: e.w,
+        date: dt.toISOString().slice(0, 10), day: DAYS[e.d],
+        start: slot(e.h), end: slot(e.h + a.slots),
+        moduleCode: a.moduleCode, moduleName: a.moduleName, type: a.type, activity: a.activity,
+        mode: a.online ? 'Online' : 'On campus', platform: a.online ? a.platform : null,
+        joinUrl: a.online ? (a.joinUrl || 'https://qahe.engageli.com/qahe/current/rooms/') : null,
+        room: a.room, building: a.building, staff: a.staff,
+      };
+    }).sort((x, y) => (x.date + x.start).localeCompare(y.date + y.start));
+    const lastChanged = [...acts.values()].map(a => a.updated).sort().pop();
+    return {
+      course: cfg.COURSE, group: cfg.GROUP, source: 'TermTime',
+      timezone: 'Europe/London', generatedAt: new Date().toISOString(), lastChanged,
+      modules: [...new Map([...acts.values()].map(a => [a.moduleCode, { code: a.moduleCode, name: a.moduleName }])).values()],
+      sessions,
+    };
+  }

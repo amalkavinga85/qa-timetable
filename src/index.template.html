@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BSc (Hons) Computer Science - Group A - Time Table</title>
+<meta name="description" content="Weekly class timetable for BSc (Hons) Computer Science, Group A.">
+<meta name="theme-color" content="#16213b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316213b'/%3E%3Crect x='14' y='18' width='36' height='32' rx='6' fill='none' stroke='%23ffd84d' stroke-width='5'/%3E%3Cpath d='M14 28h36M24 12v10M40 12v10' stroke='%23ffd84d' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9edf4; --panel:#ffffff; --panel-2:#f4f6fa; --ink:#141a2b; --ink-2:#3d4558; --muted:#6c7488;
+  --line:#dde2eb; --line-2:#c9d0dc; --navy:#16213b; --navy-2:#24304d; --navy-3:#2f3c5c;
+  --yellow:#ffd84d; --blue:#2f6bff; --focus:#2f6bff;
+  --ok-bg:#e6f6ee; --ok:#11734a; --warn-bg:#fff2c6; --warn:#7a5a00; --live:#e5484d;
+  --r-lg:22px; --r-md:14px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(20,26,43,.05),0 4px 14px rgba(20,26,43,.05);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1400px;margin:0 auto;padding:28px clamp(14px,3vw,32px) 48px}
+
+/* ---------- Header ---------- */
+.top{margin-bottom:22px}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:12px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,4.2vw,50px);line-height:1.02;letter-spacing:-.035em;margin:0}
+h1 .dash{color:var(--muted);font-weight:600}
+.sub{color:var(--ink-2);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line)}
+.top-right{display:flex;align-items:center;gap:14px;color:var(--ink-2);font-size:13.5px;flex-wrap:wrap}
+.data-status{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);padding:6px 6px 6px 12px;border-radius:99px;font-size:12.5px}
+.dot{width:8px;height:8px;border-radius:50%;background:#22a06b;box-shadow:0 0 0 3px rgba(34,160,107,.18)}
+.dot.local{background:#e5a00d;box-shadow:0 0 0 3px rgba(229,160,13,.2)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:var(--panel);padding:8px 14px;border-radius:12px;font-weight:700;font-size:13.5px;text-decoration:none;color:var(--ink);transition:background .15s,border-color .15s,transform .05s}
+.btn:hover{border-color:var(--ink-2)}
+.btn:active{transform:translateY(1px)}
+.btn.sm{padding:5px 11px;border-radius:99px;font-size:12.5px}
+.btn.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.dark:hover{background:var(--navy-2)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--blue);padding-inline:6px}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* ---------- Layout ---------- */
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+
+/* ---------- Filters ---------- */
+.filters{padding:22px}
+.filters-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.filters h2{font-family:var(--display);font-size:22px;margin:0;letter-spacing:-.02em}
+.fgroup{padding:16px 0;border-top:1px solid var(--line)}
+.fgroup:first-of-type{border-top:0;padding-top:8px}
+.flabel{font-weight:700;font-size:13.5px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.flabel small{font-weight:500;color:var(--muted);font-size:12px}
+.fixed{display:flex;flex-direction:column;gap:2px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px}
+.fixed b{font-size:14px}
+.fixed span{color:var(--muted);font-size:12.5px}
+.mod{display:grid;grid-template-columns:20px 10px 1fr auto;gap:10px;align-items:start;padding:7px 4px;border-radius:10px;cursor:pointer}
+.mod:hover{background:var(--panel-2)}
+.mod input{appearance:none;width:20px;height:20px;border:2px solid var(--line-2);border-radius:6px;margin:0;display:grid;place-items:center;background:#fff;cursor:pointer}
+.mod input:checked{background:var(--navy);border-color:var(--navy)}
+.mod input:checked::after{content:"";width:9px;height:5px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.swatch{width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--c)}
+.mod .nm{font-size:13.5px;font-weight:600;line-height:1.3}
+.mod .cd{display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:1px}
+.mod .ct{font-size:12px;color:var(--muted);white-space:nowrap;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line-2);background:#fff;padding:6px 13px;border-radius:99px;font-weight:600;font-size:13px;transition:all .15s}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip .n{opacity:.6;font-weight:500;margin-left:4px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;padding:8px 6px;border-radius:9px;font-weight:600;font-size:13px;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,26,43,.12)}
+.tod{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tod button{border:1.5px solid var(--line-2);background:#fff;border-radius:12px;padding:8px;text-align:center;line-height:1.2}
+.tod button b{display:block;font-size:13px}
+.tod button small{font-size:11px;color:var(--muted)}
+.tod button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tod button[aria-pressed="true"] small{color:#c4cbe0}
+.search{position:relative}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.search input{width:100%;border:1.5px solid var(--line-2);border-radius:12px;padding:10px 12px 10px 36px;background:#fff}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:600;cursor:pointer;padding:4px 0}
+.switch input{appearance:none;width:40px;height:24px;border-radius:99px;background:var(--line-2);position:relative;cursor:pointer;transition:background .15s;flex:none;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch input:checked{background:var(--navy)}
+.switch input:checked::after{transform:translateX(16px)}
+.reset{font-size:12.5px;font-weight:700;color:var(--blue);background:none;border:0;padding:4px}
+.reset[hidden]{display:none}
+
+/* ---------- Week hero ---------- */
+.hero{background:var(--navy);color:#fff;border-radius:var(--r-lg);padding:22px 22px 18px;box-shadow:0 10px 30px rgba(22,33,59,.25)}
+.hero-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.navbtn{width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;display:grid;place-items:center;transition:background .15s}
+.navbtn:hover:not(:disabled){background:rgba(255,255,255,.14)}
+.navbtn:disabled{opacity:.35;cursor:not-allowed}
+.navbtn svg{width:20px;height:20px}
+.wk-title{min-width:220px}
+.wk-title h2{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);margin:0;letter-spacing:-.03em;line-height:1}
+.wk-title p{margin:6px 0 0;color:#c9d0e4;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag-yellow{background:var(--yellow);color:#2a2100;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px}
+.tag-soft{background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:12px;padding:2px 8px;border-radius:6px}
+.stats{margin-left:auto;display:flex;gap:24px;text-align:center}
+.stats b{display:block;font-family:var(--display);font-size:26px;line-height:1}
+.stats span{font-size:12px;color:#c9d0e4}
+.weeks{display:flex;gap:8px;margin-top:18px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--navy-3) transparent}
+.wchip{flex:1 0 64px;min-width:64px;scroll-snap-align:center;background:var(--navy-2);border:1px solid transparent;color:#fff;border-radius:12px;padding:8px 4px 7px;text-align:center;line-height:1.15;transition:background .15s}
+.wchip:hover{background:var(--navy-3)}
+.wchip b{display:block;font-size:15px}
+.wchip span{font-size:11px;color:#b8c0d8}
+.wchip.wempty{background:transparent;border:1.5px dashed #56617f}
+.wchip.past{opacity:.6}
+.wchip.now span{color:var(--yellow);font-weight:700}
+.wchip[aria-current="true"]{background:#fff;color:var(--ink);opacity:1}
+.wchip[aria-current="true"] span{color:var(--muted)}
+
+/* ---------- Next class ---------- */
+.next{margin-top:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.next .ic{width:42px;height:42px;border-radius:12px;background:#dfe7ff;color:var(--blue);display:grid;place-items:center;flex:none}
+.next .ic svg{width:20px;height:20px}
+.next .txt{flex:1;min-width:240px}
+.next .txt b{font-weight:800}
+.next .when{color:var(--ink-2);font-size:13.5px;margin-top:2px}
+.next.live .ic{background:#ffe3e3;color:var(--live)}
+.countdown{font-variant-numeric:tabular-nums;font-weight:800;color:var(--blue)}
+.next.live .countdown{color:var(--live)}
+
+/* ---------- Days & cards ---------- */
+.days{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;align-items:start}
+.day{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px}
+.day.today{background:#fff8dc;border-color:#f0dc8c}
+.day h3{margin:2px 4px 12px;font-size:19px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.day h3 span{font-weight:500;color:var(--ink-2)}
+.day h3 .today-tag{margin-left:auto;font-size:11px;font-weight:800;background:var(--yellow);color:#2a2100;padding:2px 8px;border-radius:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,26,43,.04);transition:box-shadow .15s,transform .15s;animation:pop .25s ease both}
+.card:last-child{margin-bottom:0}
+.card:hover{box-shadow:0 6px 20px rgba(20,26,43,.09)}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card-h{background:var(--tint);display:flex;justify-content:space-between;align-items:center;padding:7px 12px;font-size:12px;font-weight:800;letter-spacing:.02em}
+.card-h .type{font-weight:600}
+.card-b{padding:12px 14px 12px}
+.time{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.time b{font-family:var(--display);font-size:30px;letter-spacing:-.03em;line-height:1}
+.time span{color:var(--ink-2);font-size:13px}
+.card h4{margin:8px 0 10px;font-size:15.5px;line-height:1.3;font-weight:800}
+.meta{display:flex;gap:8px;align-items:flex-start;color:var(--ink-2);font-size:13.5px;margin-top:5px}
+.meta svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--muted)}
+.note{margin:10px 0 2px;padding:8px 10px;border-radius:10px;font-size:12.5px;line-height:1.4;background:var(--warn-bg);color:var(--warn)}
+.note b{font-weight:800}
+.card-f{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#eef0f4;color:var(--ink-2)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.online{background:#e3ebff;color:#1f4fd1}
+.details-btn{border:0;background:none;color:var(--blue);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:4px;padding:4px}
+.details-btn svg{width:14px;height:14px;transition:transform .2s}
+.details-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.more{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-2);font-size:13px;color:var(--ink-2)}
+.more.open{display:block}
+.more dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.more dt{color:var(--muted)}
+.more dd{margin:0;font-weight:600;word-break:break-word}
+.more .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.join{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:9px 12px;border-radius:11px;background:#e3ebff;color:#1f4fd1;font-weight:800;font-size:13.5px;text-decoration:none;border:1px solid #c9d7ff;transition:background .15s,transform .05s}
+.join:hover{background:#d3e0ff}
+.join:active{transform:translateY(1px)}
+.join svg{width:16px;height:16px}
+.join.now{background:var(--live);border-color:var(--live);color:#fff;animation:pulse 1.8s ease-in-out infinite}
+.join.now:hover{background:#d13c41}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.45)}50%{box-shadow:0 0 0 6px rgba(229,72,77,0)}}
+.meta a{color:inherit;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.meta a:hover{color:var(--blue)}
+.more dd a{color:var(--blue);word-break:break-all}
+.next .btn.join-btn{background:#1f4fd1;border-color:#1f4fd1;color:#fff}
+.next.live .btn.join-btn,.next .btn.join-btn.now{background:var(--live);border-color:var(--live)}
+.card-h .live-tag,.card-h .next-tag,.card-h .done-tag{white-space:nowrap}
+.stats .as b{color:#ffb4b4}
+.card.past{opacity:.55}
+.card.past:hover{opacity:.85}
+.card.live{border-color:var(--live);box-shadow:0 0 0 3px rgba(229,72,77,.15)}
+.card.next-up{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,107,255,.14)}
+.live-tag,.next-tag,.done-tag{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:auto}
+.live-tag{background:var(--live);color:#fff}
+.next-tag{background:var(--blue);color:#fff}
+.done-tag{background:#e6e9ef;color:var(--muted)}
+.progress{height:4px;background:#ffe0e1}
+.progress i{display:block;height:100%;background:var(--live);width:var(--p)}
+
+/* ---------- Empty states ---------- */
+.empty{margin-top:18px;padding:40px 24px;text-align:center}
+.empty .big{font-family:var(--display);font-size:24px;font-weight:800;margin:6px 0}
+.empty p{color:var(--ink-2);margin:0 0 16px}
+.empty svg{width:44px;height:44px;color:var(--muted)}
+
+.foot{margin-top:18px;color:var(--muted);font-size:12.5px}
+
+/* ---------- Modal ---------- */
+dialog{border:0;padding:0;border-radius:var(--r-lg);width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 30px 80px rgba(10,16,30,.35);color:var(--ink)}
+dialog::backdrop{background:rgba(14,20,36,.55);backdrop-filter:blur(3px)}
+.mhead{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 6px}
+.mhead h2{font-family:var(--display);font-size:24px;margin:0;letter-spacing:-.02em}
+.mbody{padding:6px 22px 22px}
+.mbody p.lead{color:var(--ink-2);margin:0 0 16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel-2)}
+.steps li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.steps b{display:block;margin-bottom:4px}
+.steps .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.drop{border:2px dashed var(--line-2);border-radius:var(--r-md);padding:20px;text-align:center;background:#fff;transition:all .15s;cursor:pointer}
+.drop.over{border-color:var(--blue);background:#eef3ff}
+.drop small{display:block;color:var(--muted);margin-top:4px}
+.bookmarklet{background:var(--yellow);color:#2a2100;border-color:#e9c43b;cursor:grab}
+.result{margin-top:12px;padding:12px 14px;border-radius:var(--r-sm);font-size:13.5px;display:none}
+.result.ok{display:block;background:var(--ok-bg);color:var(--ok)}
+.result.err{display:block;background:#ffe9e9;color:#a1262b}
+.closex{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center}
+.closex svg{width:18px;height:18px}
+#loginDlg{width:min(420px,calc(100vw - 24px))}
+.login-ic{width:48px;height:48px;border-radius:14px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;margin-bottom:12px}
+.login-ic svg{width:24px;height:24px}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+.field input{width:100%;border:1.5px solid var(--line-2);border-radius:12px;padding:11px 12px;background:#fff;font-size:15px}
+.field input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(47,107,255,.18)}
+.pw{position:relative}
+.pw input{padding-right:64px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--blue);font-weight:700;font-size:12.5px;padding:6px 8px}
+.login-err{display:none;margin:0 0 12px;padding:9px 12px;border-radius:10px;background:#ffe9e9;color:#a1262b;font-size:13.5px}
+.login-err.show{display:block}
+.btn.block{width:100%;justify-content:center;padding:11px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.remember{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2);margin:2px 0 14px}
+.signed-in{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px 12px;font-size:13px;margin-bottom:14px}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.shake{animation:shake .35s}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);visibility:hidden;opacity:0;background:var(--navy);color:#fff;padding:12px 14px 12px 18px;border-radius:14px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 40px rgba(10,16,30,.35);transition:transform .3s ease,opacity .3s,visibility .3s;z-index:50;font-size:14px;max-width:calc(100vw - 24px)}
+.toast.show{transform:translate(-50%,0);visibility:visible;opacity:1}
+.toast .btn{background:var(--yellow);border-color:var(--yellow);color:#2a2100}
+
+
+/* ---------- Sign-in gate ---------- */
+#gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px 16px;
+  background:radial-gradient(1200px 600px at 10% -10%,#2a3a66 0,transparent 60%),radial-gradient(900px 500px at 110% 110%,#3b2a66 0,transparent 55%),var(--navy)}
+.gate-card{width:min(440px,100%);background:#fff;border-radius:26px;padding:30px 28px 24px;box-shadow:0 40px 100px rgba(5,10,25,.45)}
+.gate-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.gate-logo{width:48px;height:48px;border-radius:14px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;flex:none}
+.gate-logo svg{width:24px;height:24px}
+.gate-brand small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
+.gate-brand b{font-size:14.5px;line-height:1.25}
+.gate-card h2{font-family:var(--display);font-size:30px;letter-spacing:-.03em;margin:0 0 6px}
+.gate-card .lead{color:var(--ink-2);margin:0 0 18px}
+.field{display:block;margin-bottom:14px}
+.field>span{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+.field input,.field select{width:100%;border:1.5px solid var(--line-2);border-radius:12px;padding:11px 12px;background:#fff;font-size:15px}
+.field input:focus,.field select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(47,107,255,.15)}
+.pwbox{position:relative;display:block}
+.pwbox input{padding-right:64px}
+.pwbox button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--blue);font-weight:700;font-size:13px;padding:6px 8px}
+.remember{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2);margin:2px 0 16px}
+.btn.block{width:100%;justify-content:center;padding:12px;font-size:15px}
+.gate-msg{display:none;margin:0 0 14px;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.4}
+.gate-msg.err{display:block;background:#ffe9e9;color:#a1262b}
+.gate-msg.info{display:block;background:#eef3ff;color:#1f4fd1}
+.gate-msg.block{display:block;background:#fff2c6;color:#7a5a00}
+.gate-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.gate-foot a{color:var(--blue);font-weight:700;text-decoration:none}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gate-loading{display:flex;align-items:center;gap:10px;color:#c9d0e4;font-weight:600}
+.gate-loading .spinner{border-color:rgba(255,255,255,.25);border-top-color:var(--yellow)}
+
+/* ---------- User chip ---------- */
+.user-chip{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);padding:5px 6px 5px 6px;border-radius:99px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;text-transform:uppercase}
+.user-chip .who{display:flex;flex-direction:column;line-height:1.15;font-size:13px}
+.user-chip .who small{color:var(--muted);font-size:11.5px;font-weight:600}
+
+/* ---------- Admin portal ---------- */
+.admin{margin-top:28px;padding:26px;border-radius:var(--r-lg)}
+.admin-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.eyebrow{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.admin h2{font-family:var(--display);font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;margin:0}
+.admin .muted{color:var(--ink-2);margin:6px 0 0;max-width:640px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pending{margin-top:18px;border:1.5px solid #f0d27a;background:#fff8dc;border-radius:var(--r-md);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.pending b{color:#6b4e00}
+.pending ul{margin:4px 0 0;padding-left:18px;color:#6b4e00;font-size:13.5px}
+.pending .grow{flex:1;min-width:220px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.stat{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
+.stat b{display:block;font-family:var(--display);font-size:26px;line-height:1.1}
+.stat span{color:var(--muted);font-size:12.5px;font-weight:600}
+.admin-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.box{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
+.box h3{margin:0 0 12px;font-size:16px}
+.field>.pwgen{display:flex;gap:6px;font-weight:400}
+.pwgen .pwbox{flex:1}
+.iconbtn{width:42px;flex:none;border:1.5px solid var(--line-2);background:#fff;border-radius:12px;display:grid;place-items:center;color:var(--ink-2)}
+.iconbtn:hover{border-color:var(--ink-2);color:var(--ink)}
+.iconbtn svg{width:17px;height:17px}
+.hint{font-size:12px;color:var(--muted);margin:-8px 0 12px}
+.form-err{display:none;font-size:13px;color:#a1262b;background:#ffe9e9;border-radius:10px;padding:8px 10px;margin-bottom:12px}
+.form-err.show{display:block}
+.users-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.users-head .search{flex:1;max-width:280px}
+.users-head .switch{font-size:13px}
+.utable{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;font-size:13.5px}
+.utable th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:800;padding:10px 12px;background:#fafbfd;border-bottom:1px solid var(--line)}
+.utable td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.utable tr:last-child td{border-bottom:0}
+.utable tr.is-blocked td{background:#fff7f7}
+.uname{display:flex;align-items:center;gap:10px;font-weight:700}
+.uname .avatar{width:28px;height:28px;font-size:12px}
+.uname small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.you{font-size:10.5px;font-weight:800;background:var(--yellow);color:#2a2100;padding:1px 6px;border-radius:5px;margin-left:6px;vertical-align:1px}
+.pwcell{display:flex;align-items:center;gap:6px}
+.pwcell code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--panel-2);border:1px solid var(--line);padding:3px 8px;border-radius:7px;white-space:nowrap}
+.mini{border:0;background:none;color:var(--muted);padding:4px;border-radius:7px;display:grid;place-items:center}
+.mini:hover{color:var(--ink);background:var(--panel-2)}
+.mini svg{width:16px;height:16px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.active{background:#e6f6ee;color:#11734a}
+.tag.blocked{background:#ffe3e3;color:#b42323}
+.tag.admin{background:#16213b;color:#ffd84d}
+.tag.admin::before,.tag.user::before{display:none}
+.tag.user{background:#eef0f4;color:var(--ink-2)}
+.tag.pend{background:#fff2c6;color:#7a5a00}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.abtn{border:1.5px solid var(--line-2);background:#fff;border-radius:9px;padding:5px 10px;font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:5px}
+.abtn:hover{border-color:var(--ink-2)}
+.abtn svg{width:14px;height:14px}
+.abtn.danger{color:#b42323;border-color:#f3c1c1}
+.abtn.danger:hover{background:#fff1f1;border-color:#e35d5d}
+.abtn.ok{color:#11734a;border-color:#bfe6d2}
+.abtn:disabled{opacity:.4;cursor:not-allowed}
+.empty-users{padding:28px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line-2);border-radius:var(--r-md)}
+.gh{margin-top:18px}
+.gh summary{cursor:pointer;font-weight:800;list-style:none;display:flex;align-items:center;gap:8px}
+.gh summary::-webkit-details-marker{display:none}
+.gh summary .tag{margin-left:auto}
+.gh .ghgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.gh p{color:var(--ink-2);font-size:13.5px;margin:10px 0 0}
+.gh .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.admin-locked{margin-top:28px;padding:18px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.admin-locked .gate-logo{width:42px;height:42px}
+.admin-locked p{margin:0;color:var(--ink-2);flex:1;min-width:220px}
+.site-foot{margin-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+.site-foot a{color:var(--ink-2);font-weight:700;text-decoration:none}
+.site-foot a:hover{color:var(--blue)}
+.cred{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.7;word-break:break-all}
+.cred span{color:var(--muted)}
+.preview-bar{display:none;margin-bottom:14px;background:#fff8dc;border:1.5px solid #f0d27a;color:#6b4e00;border-radius:12px;padding:9px 14px;font-size:13.5px;font-weight:600}
+.preview-bar.show{display:block}
+@media (max-width:980px){
+  .admin-grid{grid-template-columns:1fr}
+  .gh .ghgrid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .admin{padding:18px}
+  .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .utable thead{display:none}
+  .utable,.utable tbody,.utable tr,.utable td{display:block;width:100%}
+  .utable tr{border-bottom:1px solid var(--line);padding:10px 4px}
+  .utable td{border:0;padding:5px 10px}
+  .utable td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+  .acts{justify-content:flex-start}
+  .user-chip .who{display:none}
+}
+
+/* ---------- Mobile ---------- */
+.mobile-bar{display:none}
+.drawer-close{display:none}
+@media (max-width:980px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .filters{position:fixed;inset:0 auto 0 0;width:min(360px,92vw);max-height:none;height:100%;border-radius:0 var(--r-lg) var(--r-lg) 0;z-index:40;transform:translateX(-105%);transition:transform .25s ease;overflow:auto}
+  .filters.open{transform:none;box-shadow:20px 0 60px rgba(10,16,30,.3)}
+  .scrim{position:fixed;inset:0;background:rgba(14,20,36,.45);z-index:39;opacity:0;pointer-events:none;transition:opacity .25s}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .drawer-close{display:grid}
+  .mobile-bar{display:flex;gap:8px;margin-bottom:14px;position:sticky;top:8px;z-index:20}
+  .mobile-bar .btn{box-shadow:var(--shadow)}
+  .stats{margin-left:0;width:100%;justify-content:space-around;padding-top:6px;border-top:1px solid rgba(255,255,255,.12)}
+}
+@media (max-width:560px){
+  .sub .pill:nth-child(n+2){display:none}
+  .top-right{width:100%;justify-content:space-between}
+  #todayLabel{display:none}
+  .data-status{width:100%;justify-content:space-between}
+  .stats{gap:12px}
+  .next .txt{min-width:0;flex:1 1 calc(100% - 60px)}
+  .next .btn{margin-left:56px}
+  .hero{padding:16px}
+  .navbtn{width:42px;height:42px}
+  .wk-title{min-width:0;flex:1}
+  .hero-row{gap:10px}
+  .days{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  .filters,.mobile-bar,.weeks,.navbtn,.next,.data-status,.details-btn,.toast{display:none!important}
+  body{background:#fff}.layout{display:block}.hero{background:#fff;color:#000;box-shadow:none;border:1px solid #ccc}
+  .card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="gate-loading" id="gateLoading"><span class="spinner"></span> Loading…</div>
+  <form class="gate-card" id="gateForm" autocomplete="on" novalidate hidden>
+    <div class="gate-brand"><div class="gate-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><small>Solent University · London RAV</small><b>BSc (Hons) Computer Science - Group A - Time Table</b></div></div>
+    <h2>Sign in</h2>
+    <p class="lead">This timetable is private. Sign in with the account your course admin gave you.</p>
+    <p class="gate-msg" id="gateMsg" role="alert"></p>
+    <label class="field"><span>Username</span><input id="gUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label class="field"><span>Password</span><span class="pwbox"><input id="gPass" name="password" type="password" autocomplete="current-password" required><button type="button" class="pwtoggle" data-for="gPass">Show</button></span></label>
+    <label class="remember"><input type="checkbox" id="gRemember"> Keep me signed in on this device</label>
+    <button class="btn dark block" id="gBtn" type="submit">Sign in</button>
+    <div class="gate-foot"><span>No account? Ask your course admin.</span><a href="#" id="gAdmin">Admin portal</a></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+<div class="wrap">
+  <header class="top">
+    <h1>BSc (Hons) Computer Science <span class="dash">-</span> Group A <span class="dash">-</span> Time Table</h1>
+    <div class="top-row">
+      <div class="sub">
+        <span class="pill">Solent University · London RAV</span>
+        <span class="pill">Semester 1 · 2026/27</span>
+        <span class="pill">Evening programme</span>
+      </div>
+      <div class="top-right">
+        <span id="todayLabel"></span>
+        <div class="data-status" role="status">
+          <span class="dot" id="dataDot"></span>
+          <span id="dataLabel">Loading timetable…</span>
+          <button class="btn sm dark" id="openUpdate" type="button" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            Update timetable
+          </button>
+        </div>
+        <div class="user-chip"><span class="avatar" id="uAvatar"></span><span class="who"><b id="uName"></b><small id="uRole"></small></span><button class="btn sm" id="signOutBtn" type="button">Sign out</button></div>
+      </div>
+    </div>
+  </header>
+  <div class="preview-bar" id="previewBar">You're previewing unpublished timetable data. Publish it in the Admin portal below so everyone sees it.</div>
+
+  <div class="mobile-bar">
+    <button class="btn" id="openFilters" type="button" aria-controls="filters" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      Filters <span id="filterCountM"></span>
+    </button>
+    <button class="btn" id="todayBtnM" type="button">This week</button>
+  </div>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="layout">
+    <!-- ================= FILTERS ================= -->
+    <aside class="panel filters" id="filters" aria-label="Filters">
+      <div class="filters-head">
+        <h2>Filters</h2>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button class="reset" id="resetFilters" type="button" hidden>Reset all</button>
+          <button class="closex drawer-close" id="closeFilters" type="button" aria-label="Close filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <p class="flabel">Course</p>
+        <div class="fixed"><b>BSc (Hons) Computer Science</b><span>Group A · Evening (EVE1)</span></div>
+      </div>
+
+      <div class="fgroup">
+        <p class="flabel">Modules <small>this week</small></p>
+        <div id="moduleList"></div>
+      </div>
+
+      <div class="fgroup">
+        <p class="flabel">Class type</p>
+        <div class="chips" id="typeChips"></div>
+      </div>
+
+      <div class="fgroup">
+        <p class="flabel">How it's taught</p>
+        <div class="seg" id="modeSeg">
+          <button type="button" data-v="all" aria-pressed="true">All</button>
+          <button type="button" data-v="On campus" aria-pressed="false">In person</button>
+          <button type="button" data-v="Online" aria-pressed="false">Online</button>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <p class="flabel">Time of day</p>
+        <div class="tod" id="todGrid">
+          <button type="button" data-v="any" aria-pressed="true"><b>Any time</b><small>All day</small></button>
+          <button type="button" data-v="morning" aria-pressed="false"><b>Morning</b><small>Before 12:00</small></button>
+          <button type="button" data-v="afternoon" aria-pressed="false"><b>Afternoon</b><small>12:00–17:00</small></button>
+          <button type="button" data-v="evening" aria-pressed="false"><b>Evening</b><small>From 17:00</small></button>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <p class="flabel"><label for="lecturer">Lecturer</label></p>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="lecturer" type="search" placeholder="Search by name" list="lecturers" autocomplete="off">
+          <datalist id="lecturers"></datalist>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <label class="switch" style="margin-top:8px">Hide finished classes <input type="checkbox" id="hidePast"></label>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main id="main">
+      <section class="hero" aria-label="Week navigation">
+        <div class="hero-row">
+          <button class="navbtn" id="prevWeek" type="button" aria-label="Previous week" title="Previous week (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="wk-title" aria-live="polite">
+            <h2 id="weekTitle">Week</h2>
+            <p id="weekSub"></p>
+          </div>
+          <button class="navbtn" id="nextWeek" type="button" aria-label="Next week" title="Next week (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+          <div class="stats">
+            <div><b id="stClasses">0</b><span>classes</span></div>
+            <div><b id="stHours">0</b><span>hours</span></div>
+            <div><b id="stOnline">0</b><span>online</span></div>
+          </div>
+        </div>
+        <nav class="weeks" id="weekStrip" aria-label="Choose a week"></nav>
+      </section>
+
+      <section class="panel next" id="nextBox" hidden></section>
+
+      <div id="daysWrap"></div>
+
+      <p class="foot">Online classes run on Engageli: the join button turns red 15 minutes before the start. Keyboard: <kbd>←</kbd> <kbd>→</kbd> change week, <kbd>T</kbd> this week.</p>
+    </main>
+  </div>
+
+  <!-- ================= ADMIN PORTAL ================= -->
+  <section class="panel admin" id="adminPortal" hidden aria-labelledby="adminTitle">
+    <div class="admin-head">
+      <div>
+        <p class="eyebrow">Admin portal</p>
+        <h2 id="adminTitle">Manage access</h2>
+        <p class="muted">Only people with an account can open the timetable. Create accounts, share the login details, and block anyone who should no longer have access. Changes go live when you publish.</p>
+      </div>
+      <div class="admin-actions">
+        <button class="btn" id="adminUpdate" type="button">Update timetable data</button>
+        <button class="btn dark" id="publishBtn" type="button" disabled>Publish changes</button>
+      </div>
+    </div>
+
+    <div class="pending" id="pendingBar" hidden>
+      <div class="grow"><b id="pendingTitle">Unpublished changes</b><ul id="pendingList"></ul></div>
+      <button class="btn sm" id="discardBtn" type="button">Discard</button>
+    </div>
+
+    <div class="admin-stats">
+      <div class="stat"><b id="sUsers">0</b><span>accounts</span></div>
+      <div class="stat"><b id="sActive">0</b><span>active</span></div>
+      <div class="stat"><b id="sBlocked">0</b><span>blocked</span></div>
+      <div class="stat"><b id="sPublished">–</b><span>last published</span></div>
+    </div>
+
+    <div class="admin-grid">
+      <form class="box" id="createForm" novalidate>
+        <h3>Create user</h3>
+        <p class="form-err" id="createErr" role="alert"></p>
+        <label class="field"><span>Username</span><input id="cUser" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. jsmith"></label>
+        <p class="hint">3–32 characters: letters, numbers, dot, dash or underscore.</p>
+        <label class="field"><span>Password</span>
+          <span class="pwgen"><span class="pwbox"><input id="cPass" type="text" autocomplete="new-password" spellcheck="false"><button type="button" class="pwtoggle" data-for="cPass">Hide</button></span>
+          <button type="button" class="iconbtn" id="cGen" title="Generate a new password" aria-label="Generate a new password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button></span>
+        </label>
+        <p class="hint">A random, easy-to-type password is suggested. Avoid passwords people use elsewhere.</p>
+        <label class="field"><span>Role</span><select id="cRole"><option value="user">Student: can view the timetable</option><option value="admin">Admin: can also manage users</option></select></label>
+        <button class="btn dark block" type="submit">Create user</button>
+      </form>
+
+      <div>
+        <div class="users-head">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="uSearch" type="search" placeholder="Search users" autocomplete="off"></div>
+          <label class="switch">Show passwords <input type="checkbox" id="showAllPw"></label>
+        </div>
+        <div id="userTableWrap"></div>
+      </div>
+    </div>
+
+    <details class="box gh" id="ghBox">
+      <summary>Publishing settings <span class="tag" id="ghState">Not connected</span></summary>
+      <p>Publishing saves the encrypted <code>vault.json</code> to your GitHub repository, and the site redeploys in about a minute. Create a <b>fine-grained personal access token</b> on GitHub with access to only this repository and <b>Contents: Read and write</b>. It is stored encrypted in this browser only.</p>
+      <div class="ghgrid">
+        <label class="field"><span>Owner</span><input id="ghOwner" autocomplete="off" spellcheck="false" placeholder="your-github-username"></label>
+        <label class="field"><span>Repository</span><input id="ghRepo" autocomplete="off" spellcheck="false" placeholder="timetable"></label>
+        <label class="field"><span>Branch</span><input id="ghBranch" autocomplete="off" spellcheck="false" value="main"></label>
+      </div>
+      <label class="field"><span>Access token</span><span class="pwbox"><input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"><button type="button" class="pwtoggle" data-for="ghToken">Show</button></span></label>
+      <div class="row">
+        <button class="btn sm dark" id="ghSave" type="button">Save &amp; test connection</button>
+        <button class="btn sm" id="ghForget" type="button">Forget token</button>
+        <button class="btn sm" id="dlVault" type="button">Download vault.json instead</button>
+      </div>
+      <p id="ghMsg"></p>
+    </details>
+  </section>
+
+  <section class="panel admin-locked" id="adminLocked" hidden>
+    <div class="gate-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <p><b>Admin portal.</b> Sign in with an admin account to create users and manage access.</p>
+    <button class="btn" id="switchAccount" type="button">Switch account</button>
+  </section>
+
+  <footer class="site-foot">
+    <span>Times are UK time. Timetable data from TermTime, shared privately with Group A.</span>
+    <a href="#adminPortal" id="footAdmin">Admin portal</a>
+  </footer>
+</div>
+</div>
+
+<!-- ================= DIALOGS ================= -->
+<dialog id="updateDlg" aria-labelledby="updTitle">
+  <div class="mhead">
+    <h2 id="updTitle">Update the timetable</h2>
+    <button class="closex" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="mbody">
+    <p class="lead">The official timetable sits behind the university sign-in, so updates are pulled from your own signed-in browser. This takes about 30 seconds.</p>
+    <ol class="steps">
+      <li><div><b>Sign in to the portal</b>Open TermTime and go to your Schedule page.
+        <div class="row"><a class="btn sm" href="https://ttportalqalive.com/2627/ADlogin.html" target="_blank" rel="noopener">Open TermTime portal ↗</a></div></div></li>
+      <li><div><b>Grab the latest data</b>Click the yellow bookmark on the Schedule page (drag it to your bookmarks bar once), or paste the update script into the browser console (F12). A <code>timetable.json</code> file downloads.
+        <div class="row"><a class="btn sm bookmarklet" id="bookmarklet" href="#" title="Drag me to your bookmarks bar">⟳ Get timetable</a><button class="btn sm" id="copyScript" type="button">Copy update script</button></div></div></li>
+      <li><div><b>Load it here</b>Drop the file below to preview it straight away. Then press <b>Publish changes</b> in the Admin portal: the data is encrypted before it leaves your browser. Don't upload the plain <code>timetable.json</code> to GitHub.
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose timetable.json">
+          <b>Drop timetable.json here</b><small>or click to choose the file</small>
+          <input type="file" id="fileIn" accept=".json,application/json" hidden>
+        </div>
+        <div class="result" id="importResult"></div>
+        </div></li>
+    </ol>
+  </div>
+</dialog>
+
+
+<dialog id="confirmDlg" aria-labelledby="cfTitle" style="width:min(440px,calc(100vw - 24px))">
+  <div class="mhead"><h2 id="cfTitle">Are you sure?</h2></div>
+  <div class="mbody"><p class="lead" id="cfText" style="color:var(--ink-2);margin:0 0 18px"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" type="button" id="cfNo">Cancel</button><button class="btn dark" type="button" id="cfYes">Confirm</button></div></div>
+</dialog>
+
+<dialog id="credDlg" aria-labelledby="crTitle" style="width:min(480px,calc(100vw - 24px))">
+  <div class="mhead"><h2 id="crTitle">Login details</h2><button class="closex" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="mbody">
+    <p class="lead" id="crLead" style="color:var(--ink-2);margin:0 0 12px"></p>
+    <div class="cred" id="crBox"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn" type="button" data-close>Done</button><button class="btn dark" type="button" id="crCopy">Copy login details</button></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button class="btn sm" id="toastBtn" type="button">Reload</button></div>
+
+<script>
+(() => {
+'use strict';
+/*__VAULT__*/
+/* ============ Config ============ */
+// Module colours, assigned in the order modules appear in the data (no course details in the page source).
+const PALETTE = [{c:'#2f6bff',tint:'#dfe7ff'},{c:'#14a06b',tint:'#d9f3e6'},{c:'#ef6c2f',tint:'#ffe4d6'},{c:'#8a4cf5',tint:'#ece2ff'},{c:'#c99a06',tint:'#fff1c2'},{c:'#0f8a9a',tint:'#d6f2f5'}];
+const TYPE_ORDER = ['Lecture','Seminar','Tutorial','Lab','Workshop'];
+const LS_FILTERS = 'tt.filters', SESSION_KEY = 'tt.session', GH_KEY = 'tt.github';
+const VAULT_URL = 'vault.json';
+const SCRIPT_URL = 'scripts/refresh-from-portal.js';
+
+/* ============ Helpers ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const toMin = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+const at = (date, time) => new Date(`${date}T${time}:00`);
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addDays = (date, n) => { const d = new Date(date+'T12:00:00'); d.setDate(d.getDate()+n); return ymd(d); };
+const fmtDate = (date, opt) => new Date(date+'T12:00:00').toLocaleDateString('en-GB', opt);
+const durText = mins => { const h = Math.floor(mins/60), m = mins%60; return [h?`${h} h`:'', m?`${m} min`:''].filter(Boolean).join(' '); };
+const safeUrl = u => /^https:\/\/[^\s"'<>]+$/.test(u || '') ? u : '';
+const JOIN_EARLY_MIN = 15; // 'Join now' state starts this many minutes before class
+const joinable = (s, now = new Date()) => s.mode === 'Online' && s.endAt > now && (s.startAt - now) <= JOIN_EARLY_MIN * 60000;
+const cap = s => s ? s.charAt(0) + s.slice(1).toLowerCase() : s;
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } },
+                set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch{} },
+                del(k){ try{ localStorage.removeItem(k); }catch{} } };
+const icon = {
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  screen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  live:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  coffee:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>',
+  filter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16l-6 8v5l-4 2v-7z"/></svg>',
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3z"/></svg>',
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+};
+
+/* ============ State ============ */
+let data = null, source = 'published'; // 'preview' = admin draft not yet published
+let sessions = [], weeks = [], weekIdx = 0, styleOf = {};
+const defaults = () => ({ modules: null, types: [], mode: 'all', tod: 'any', lecturer: '', hidePast: false });
+let F = Object.assign(defaults(), store.get(LS_FILTERS) || {});
+
+/* ============ Data loading ============ */
+let liveVault = null, me = null, booted = false;
+async function fetchVault() {
+  const r = await fetch(VAULT_URL, { cache: 'no-store' });
+  if (!r.ok) throw new Error('missing');
+  return r.json();
+}
+async function load() {
+  try { liveVault = await fetchVault(); }
+  catch { return showGate('err', 'The timetable could not be loaded. Check your connection and refresh the page.'); }
+  const sess = readSession();
+  if (sess) {
+    const u = liveVault.users.find(x => x.uid === sess.uid);
+    if (u && u.status === 'blocked') { clearSession(); return showGate('block', 'Your access to this timetable has been blocked. Contact your course admin if you think this is a mistake.'); }
+    if (u && sess.keyId === liveVault.keyId) {
+      try {
+        me = { ...sess, dek: await Vault.importKey(sess.dekB64), amk: sess.amkB64 ? await Vault.importKey(sess.amkB64) : null };
+        data = await Vault.readData(liveVault, me.dek);
+        return enterApp();
+      } catch {}
+    }
+    clearSession();
+    if (u) return showGate('info', 'The timetable was updated. Please sign in again.');
+  }
+  showGate();
+}
+const valid = d => d && Array.isArray(d.sessions) && d.sessions.length && d.sessions[0].date && d.sessions[0].start;
+
+function prepare() {
+  sessions = data.sessions.map(s => ({ ...s,
+    startAt: at(s.date, s.start), endAt: at(s.date, s.end),
+    mins: toMin(s.end) - toMin(s.start), staff: s.staff || [] }))
+    .sort((a,b) => a.startAt - b.startAt);
+  data.modules.forEach((m,i) => styleOf[m.code] = PALETTE[i % PALETTE.length]);
+  if (!F.modules) F.modules = data.modules.map(m => m.code);
+  F.modules = F.modules.filter(c => styleOf[c]);
+  if (!F.modules.length) F.modules = data.modules.map(m => m.code);
+  annotateChanges();
+  buildWeeks();
+  // lecturer suggestions
+  const names = [...new Set(sessions.flatMap(s => s.staff.map(cleanName)))].sort();
+  $('#lecturers').innerHTML = names.map(n => `<option value="${esc(n)}">`).join('');
+  // data status
+  const changed = new Date(data.lastChanged || data.generatedAt);
+  $('#dataLabel').innerHTML = source === 'preview'
+    ? `Previewing new data · <b>${changed.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</b>`
+    : `Timetable updated <b>${changed.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</b>`;
+  $('#dataDot').classList.toggle('local', source === 'preview');
+  $('#previewBar').classList.toggle('show', source === 'preview');
+}
+const cleanName = n => n.replace(/\s*\(\d+\)\s*$/, '');
+
+/* One-off sessions that replace a regular class get a "Changed this week" note. */
+function annotateChanges() {
+  const byAct = {};
+  sessions.forEach(s => (byAct[s.activityId] ||= []).push(s));
+  const regular = Object.values(byAct).filter(a => a.length > 2);
+  Object.values(byAct).filter(a => a.length <= 2).flat().forEach(s => {
+    const day = new Date(s.date+'T12:00:00').getDay();
+    const base = regular.find(a => a[0].moduleCode === s.moduleCode && a[0].type === s.type &&
+      new Date(a[0].date+'T12:00:00').getDay() === day && !a.some(x => x.week === s.week));
+    if (!base) return;
+    const b = base[0], diffs = [];
+    const bs = b.staff.map(cleanName).join(', '), ss = s.staff.map(cleanName).join(', ');
+    if (bs !== ss) diffs.push(`${esc(ss)} is teaching instead of ${esc(bs)}.`);
+    if (b.start !== s.start || b.end !== s.end) diffs.push(`Time changed from ${b.start}–${b.end}.`);
+    if (b.mode !== s.mode) diffs.push(s.mode === 'Online' ? 'Moved online this week.' : 'In person this week instead of online.');
+    else if (b.room !== s.room && s.room) diffs.push(`Room changed from ${esc(b.room)}.`);
+    if (diffs.length) s.change = diffs.join(' ');
+  });
+}
+
+function buildWeeks() {
+  const map = new Map();
+  sessions.forEach(s => { if (!map.has(s.week)) map.set(s.week, s); });
+  const nums = [...map.keys()].sort((a,b) => a-b);
+  const first = nums[0], last = nums.at(-1);
+  const ref = map.get(first);
+  const mondayOfRef = addDays(ref.date, -((new Date(ref.date+'T12:00:00').getDay()+6)%7));
+  weeks = [];
+  for (let w = first; w <= last; w++) {
+    const monday = addDays(mondayOfRef, (w - first) * 7);
+    weeks.push({ num: w, monday, sunday: addDays(monday, 6), has: map.has(w) });
+  }
+}
+const currentWeekIdx = () => {
+  const today = ymd(new Date());
+  let i = weeks.findIndex(w => today >= w.monday && today <= w.sunday);
+  if (i < 0) i = today < weeks[0].monday ? 0 : weeks.length - 1;
+  return i;
+};
+
+/* ============ Filtering ============ */
+function matches(s, ignore) {
+  if (ignore !== 'modules' && !F.modules.includes(s.moduleCode)) return false;
+  if (ignore !== 'types' && F.types.length && !F.types.includes(s.type)) return false;
+  if (F.mode !== 'all' && s.mode !== F.mode) return false;
+  const m = toMin(s.start);
+  if (F.tod === 'morning' && m >= 720) return false;
+  if (F.tod === 'afternoon' && (m < 720 || m >= 1020)) return false;
+  if (F.tod === 'evening' && m < 1020) return false;
+  if (F.lecturer && !s.staff.some(n => n.toLowerCase().includes(F.lecturer.toLowerCase().trim()))) return false;
+  if (F.hidePast && s.endAt < new Date()) return false;
+  return true;
+}
+const activeFilterCount = () =>
+  (F.modules.length !== data.modules.length) + (F.types.length > 0) + (F.mode !== 'all') +
+  (F.tod !== 'any') + (!!F.lecturer.trim()) + (!!F.hidePast);
+
+/* ============ Rendering ============ */
+function render() {
+  const wk = weeks[weekIdx];
+  const inWeek = sessions.filter(s => s.week === wk.num);
+  const shown = inWeek.filter(s => matches(s));
+  renderFilters(inWeek);
+  renderHero(wk, shown);
+  renderNext();
+  renderDays(wk, inWeek, shown);
+  store.set(LS_FILTERS, F);
+  writeHash();
+}
+
+function renderFilters(inWeek) {
+  $('#moduleList').innerHTML = data.modules.map(m => {
+    const n = inWeek.filter(s => s.moduleCode === m.code && matches(s, 'modules')).length;
+    return `<label class="mod" style="--c:${styleOf[m.code].c}">
+      <input type="checkbox" data-mod="${esc(m.code)}" ${F.modules.includes(m.code)?'checked':''}>
+      <i class="swatch"></i>
+      <span class="nm">${esc(m.name)}<span class="cd">${esc(m.code)}</span></span>
+      <span class="ct">${n} class${n===1?'':'es'}</span></label>`;
+  }).join('');
+  const types = [...new Set(sessions.map(s => s.type))].sort((a,b) => TYPE_ORDER.indexOf(a) - TYPE_ORDER.indexOf(b));
+  $('#typeChips').innerHTML = types.map(t => {
+    const n = inWeek.filter(s => s.type === t && matches(s, 'types')).length;
+    return `<button type="button" class="chip" data-type="${esc(t)}" aria-pressed="${F.types.includes(t)}">${esc(t)}<span class="n">${n}</span></button>`;
+  }).join('');
+  document.querySelectorAll('#modeSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === F.mode));
+  document.querySelectorAll('#todGrid button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === F.tod));
+  if (document.activeElement !== $('#lecturer')) $('#lecturer').value = F.lecturer;
+  $('#hidePast').checked = F.hidePast;
+  const n = activeFilterCount();
+  $('#resetFilters').hidden = !n;
+  $('#filterCountM').textContent = n ? `(${n})` : '';
+}
+
+function renderHero(wk, shown) {
+  const cur = currentWeekIdx();
+  $('#weekTitle').textContent = `Week ${wk.num}`;
+  const a = new Date(wk.monday+'T12:00:00'), b = new Date(wk.sunday+'T12:00:00');
+  const range = a.getMonth() === b.getMonth()
+    ? `${a.getDate()}–${b.getDate()} ${b.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}`
+    : `${a.toLocaleDateString('en-GB',{day:'numeric',month:'short'})} – ${b.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}`;
+  const rel = weekIdx === cur ? '<span class="tag-yellow">This week</span>'
+            : weekIdx === cur + 1 ? '<span class="tag-soft">Next week</span>'
+            : weekIdx < cur ? '<span class="tag-soft">Past week</span>' : '';
+  $('#weekSub').innerHTML = `${range} ${rel} ${wk.has ? '' : '<span class="tag-soft">No classes</span>'}`;
+  $('#stClasses').textContent = shown.length;
+  const hrs = shown.reduce((t,s) => t + s.mins, 0) / 60;
+  $('#stHours').textContent = Number.isInteger(hrs) ? hrs : hrs.toFixed(1);
+  $('#stOnline').textContent = shown.filter(s => s.mode === 'Online').length;
+  $('#prevWeek').disabled = weekIdx === 0;
+  $('#nextWeek').disabled = weekIdx === weeks.length - 1;
+
+  const strip = $('#weekStrip');
+  strip.innerHTML = weeks.map((w,i) => {
+    const d = new Date(w.monday+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    const label = i === cur ? 'Now' : w.has ? d : (i > weeks.findLastIndex(x => x.has) ? 'No class' : 'Break');
+    const cls = ['wchip', w.has?'':'wempty', i<cur?'past':'', i===cur?'now':''].join(' ');
+    return `<button type="button" class="${cls}" data-i="${i}" ${i===weekIdx?'aria-current="true"':''} aria-label="Week ${w.num}, ${d}${w.has?'':', no classes'}"><b>${w.num}</b><span>${label}</span></button>`;
+  }).join('');
+  const act = strip.querySelector('[aria-current]');
+  if (act) strip.scrollTo({ left: act.offsetLeft - strip.clientWidth/2 + act.clientWidth/2, behavior: 'smooth' });
+}
+
+function renderNext() {
+  const now = new Date();
+  const live = sessions.find(s => s.startAt <= now && s.endAt > now);
+  const next = sessions.find(s => s.startAt > now);
+  const box = $('#nextBox');
+  const s = live || next;
+  if (!s) { box.hidden = true; return; }
+  box.hidden = false;
+  box.classList.toggle('live', !!live);
+  const where = s.mode === 'Online' ? `online on ${cap(s.platform) || 'Engageli'}` : s.room;
+  const day = fmtDate(s.date, { weekday:'long', day:'numeric', month:'long' });
+  const sIdx = weeks.findIndex(w => w.num === s.week);
+  box.innerHTML = `<div class="ic">${live ? icon.live : icon.clock}</div>
+    <div class="txt">
+      <div><b>${live ? 'Happening now:' : 'Your next class:'}</b> ${esc(s.moduleName)} ${esc(s.type.toLowerCase())}, ${day} at ${s.start}, ${esc(where)}</div>
+      <div class="when">${live ? `Ends at ${s.end} · ` : 'Starts in '}<span class="countdown" id="countdown">${countdown(live ? s.endAt : s.startAt, !!live)}</span></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${s.mode==='Online' && safeUrl(s.joinUrl) ? `<a class="btn join-btn ${joinable(s)?'now':''}" href="${esc(s.joinUrl)}" target="_blank" rel="noopener">${icon.video} ${joinable(s) ? 'Join now' : 'Join link'}</a>` : ''}
+      ${sIdx !== weekIdx ? `<button class="btn" type="button" data-goto="${sIdx}">Show week ${s.week}</button>` : ''}
+    </div>`;
+}
+function countdown(target, isLive) {
+  let m = Math.max(0, Math.round((target - new Date()) / 60000));
+  const d = Math.floor(m / 1440); m -= d*1440;
+  const h = Math.floor(m / 60); m -= h*60;
+  const txt = [d?`${d}d`:'', h?`${h}h`:'', `${m}m`].filter(Boolean).join(' ');
+  return isLive ? `${txt} left` : txt;
+}
+
+function renderDays(wk, inWeek, shown) {
+  const wrap = $('#daysWrap');
+  if (!inWeek.length) {
+    const nextIdx = weeks.findIndex((w,i) => i > weekIdx && w.has);
+    wrap.innerHTML = `<div class="panel empty">${icon.coffee}<div class="big">No classes this week</div>
+      <p>Week ${wk.num} is a break in the Group A timetable.</p>
+      ${nextIdx >= 0 ? `<button class="btn dark" type="button" data-goto="${nextIdx}">Go to week ${weeks[nextIdx].num}</button>` : ''}</div>`;
+    return;
+  }
+  if (!shown.length) {
+    wrap.innerHTML = `<div class="panel empty">${icon.filter}<div class="big">No classes match your filters</div>
+      <p>${inWeek.length} class${inWeek.length===1?' is':'es are'} hidden this week.</p>
+      <button class="btn dark" type="button" id="resetEmpty">Reset filters</button></div>`;
+    return;
+  }
+  const now = new Date(), today = ymd(now);
+  const nextUp = sessions.find(s => s.startAt > now && matches(s));
+  const byDay = {};
+  shown.forEach(s => (byDay[s.date] ||= []).push(s));
+  wrap.innerHTML = `<div class="days">${Object.keys(byDay).sort().map(date => `
+    <section class="day ${date===today?'today':''}" aria-label="${fmtDate(date,{weekday:'long',day:'numeric',month:'long'})}">
+      <h3>${fmtDate(date,{weekday:'short'})} <span>${fmtDate(date,{day:'numeric',month:'short'})}</span>${date===today?'<span class="today-tag">Today</span>':''}</h3>
+      ${byDay[date].map(s => card(s, now, nextUp)).join('')}
+    </section>`).join('')}</div>`;
+}
+
+function card(s, now, nextUp) {
+  const st = styleOf[s.moduleCode];
+  const live = s.startAt <= now && s.endAt > now, past = s.endAt <= now, isNext = nextUp === s;
+  const staff = s.staff.map(cleanName).join(', ');
+  const where = s.mode === 'Online'
+    ? `<div class="meta">${icon.screen}<span>${safeUrl(s.joinUrl) ? `<a href="${esc(s.joinUrl)}" target="_blank" rel="noopener">Online on ${esc(cap(s.platform) || 'Engageli')}</a>` : `Online on ${esc(cap(s.platform) || 'Engageli')}`}</span></div>`
+    : `<div class="meta">${icon.pin}<span>${esc(s.room || 'Room to be confirmed')}${s.building ? `, ${esc(s.building.split(',')[0].replace(' - ', ', '))}` : ''}</span></div>`;
+  const status = live ? '<span class="live-tag">Live</span>' : isNext ? '<span class="next-tag">Next up</span>' : past ? '<span class="done-tag">Done</span>' : '';
+  const pct = live ? Math.round((now - s.startAt) / (s.endAt - s.startAt) * 100) : 0;
+  const id = `d-${String(s.id).replace(/\W/g,'')}`;
+  const mapUrl = s.building ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.building)}` : '';
+  return `<article class="card ${live?'live':''} ${past?'past':''} ${isNext?'next-up':''}" style="--tint:${st.tint}">
+    <div class="card-h"><span>${esc(s.moduleCode)}</span>${status}<span class="type" style="${status?'margin-left:8px':''}">${esc(s.type)}</span></div>
+    ${live ? `<div class="progress" style="--p:${pct}%"><i></i></div>` : ''}
+    <div class="card-b">
+      <div class="time"><b>${s.start}</b><span>${durText(s.mins)}, until ${s.end}</span></div>
+      <h4>${esc(s.moduleName)}</h4>
+      ${s.change ? `<div class="note"><b>Changed this week.</b> ${s.change}</div>` : ''}
+      <div class="meta">${icon.user}<span>${esc(staff || 'Lecturer to be confirmed')}</span></div>
+      ${where}
+      ${s.mode==='Online' && safeUrl(s.joinUrl) && !past ? `<a class="join ${joinable(s, now)?'now':''}" href="${esc(s.joinUrl)}" target="_blank" rel="noopener" aria-label="Join ${esc(s.moduleName)} on Engageli">${icon.video}${joinable(s, now) ? (live ? 'Join now · class is live' : 'Join now') : 'Join on Engageli'}</a>` : ''}
+      <div class="card-f">
+        <span class="badge ${s.mode==='Online'?'online':''}">${s.mode==='Online'?'Online':'In person'}</span>
+        <button class="details-btn" type="button" aria-expanded="false" aria-controls="${id}">Details ${icon.chev}</button>
+      </div>
+      <div class="more" id="${id}">
+        <dl>
+          <dt>Activity</dt><dd>${esc(s.activity)}</dd>
+          <dt>Teaching week</dt><dd>Week ${s.week}</dd>
+          <dt>When</dt><dd>${fmtDate(s.date,{weekday:'long',day:'numeric',month:'long'})}, ${s.start}–${s.end}</dd>
+          ${s.building ? `<dt>Address</dt><dd>${esc(s.building)}</dd>` : ''}
+          ${s.mode==='Online' ? `<dt>Join link</dt><dd>${safeUrl(s.joinUrl) ? `<a href="${esc(s.joinUrl)}" target="_blank" rel="noopener">${esc(s.joinUrl.replace('https://',''))}</a>` : 'See the TermTime portal'}</dd>` : ''}
+        </dl>
+        <div class="acts">
+          <button class="btn sm" type="button" data-ics="${esc(s.id)}">${icon.cal} Add to calendar</button>
+          ${mapUrl ? `<a class="btn sm" href="${mapUrl}" target="_blank" rel="noopener">${icon.map} Map</a>` : ''}
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+
+/* ============ Events ============ */
+function go(i) { weekIdx = Math.max(0, Math.min(weeks.length - 1, i)); render(); }
+$('#prevWeek').onclick = () => go(weekIdx - 1);
+$('#nextWeek').onclick = () => go(weekIdx + 1);
+$('#todayBtnM').onclick = () => go(currentWeekIdx());
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-i],[data-goto],[data-type],[data-ics],.details-btn,#resetEmpty');
+  if (!t) return;
+  if (t.dataset.i) go(+t.dataset.i);
+  else if (t.dataset.goto) go(+t.dataset.goto);
+  else if (t.dataset.type) { const v = t.dataset.type; F.types = F.types.includes(v) ? F.types.filter(x => x !== v) : [...F.types, v]; render(); }
+  else if (t.dataset.ics) downloadIcs(sessions.find(s => String(s.id) === t.dataset.ics));
+  else if (t.id === 'resetEmpty') resetFilters();
+  else if (t.classList.contains('details-btn')) {
+    const open = t.getAttribute('aria-expanded') !== 'true';
+    t.setAttribute('aria-expanded', open);
+    document.getElementById(t.getAttribute('aria-controls')).classList.toggle('open', open);
+  }
+});
+$('#moduleList').addEventListener('change', e => {
+  const c = e.target.dataset.mod; if (!c) return;
+  F.modules = e.target.checked ? [...F.modules, c] : F.modules.filter(x => x !== c);
+  render();
+});
+$('#modeSeg').onclick = e => { const b = e.target.closest('button'); if (b) { F.mode = b.dataset.v; render(); } };
+$('#todGrid').onclick = e => { const b = e.target.closest('button'); if (b) { F.tod = b.dataset.v; render(); } };
+let typing; $('#lecturer').addEventListener('input', e => { clearTimeout(typing); typing = setTimeout(() => { F.lecturer = e.target.value; render(); }, 150); });
+$('#hidePast').onchange = e => { F.hidePast = e.target.checked; render(); };
+function resetFilters() { F = defaults(); F.modules = data.modules.map(m => m.code); render(); }
+$('#resetFilters').onclick = resetFilters;
+
+// Mobile drawer
+const drawer = (open) => {
+  $('#filters').classList.toggle('open', open); $('#scrim').classList.toggle('show', open);
+  $('#openFilters').setAttribute('aria-expanded', open);
+  if (open) $('#closeFilters').focus();
+};
+$('#openFilters').onclick = () => drawer(true);
+$('#closeFilters').onclick = () => drawer(false);
+$('#scrim').onclick = () => drawer(false);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') drawer(false);
+  if (!me || e.target.matches('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
+  if (e.key === 'ArrowLeft') go(weekIdx - 1);
+  else if (e.key === 'ArrowRight') go(weekIdx + 1);
+  else if (e.key.toLowerCase() === 't') go(currentWeekIdx());
+});
+
+// Shareable URL: #week=7
+function readHash() {
+  const m = location.hash.match(/week=(\d+)/);
+  const i = m ? weeks.findIndex(w => w.num === +m[1]) : -1;
+  weekIdx = i >= 0 ? i : currentWeekIdx();
+}
+function writeHash() { history.replaceState(null, '', `#week=${weeks[weekIdx].num}`); }
+window.addEventListener('hashchange', () => { if (me) { readHash(); render(); } });
+
+/* ============ Calendar export ============ */
+function downloadIcs(s) {
+  const dt = (d,t) => d.replace(/-/g,'') + 'T' + t.replace(':','') + '00';
+  const e = v => String(v ?? '').replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const loc = s.mode === 'Online' ? `Online (${cap(s.platform) || 'Engageli'})` : [s.room, s.building].filter(Boolean).join(', ');
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//timetable//EN','BEGIN:VEVENT',
+    `UID:${s.id}@timetable`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')}`,
+    `DTSTART;TZID=Europe/London:${dt(s.date,s.start)}`, `DTEND;TZID=Europe/London:${dt(s.date,s.end)}`,
+    `SUMMARY:${e(`${s.moduleCode} ${s.type} – ${s.moduleName}`)}`, `LOCATION:${e(safeUrl(s.joinUrl) && s.mode==='Online' ? s.joinUrl : loc)}`,
+    ...(safeUrl(s.joinUrl) && s.mode==='Online' ? [`URL:${s.joinUrl}`] : []),
+    `DESCRIPTION:${e(`${s.activity}\nLecturer: ${s.staff.map(cleanName).join(', ')}${safeUrl(s.joinUrl) && s.mode==='Online' ? `\nJoin: ${s.joinUrl}` : ''}`)}`,
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], {type:'text/calendar'})), download: `${s.moduleCode}-${s.date}.ics` });
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ============ Session + sign-in gate ============ */
+function readSession() {
+  for (const st of [sessionStorage, localStorage]) {
+    try { const v = JSON.parse(st.getItem(SESSION_KEY)); if (v && v.exp > Date.now()) return v; } catch {}
+  }
+  return null;
+}
+function writeSession() {
+  const rec = JSON.stringify({ uid: me.uid, username: me.username, role: me.role, dekB64: me.dekB64, amkB64: me.amkB64,
+    keyId: me.keyId, remember: me.remember, exp: Date.now() + (me.remember ? 30 : 1) * 86400000 });
+  try { clearSession(); (me.remember ? localStorage : sessionStorage).setItem(SESSION_KEY, rec); } catch {}
+}
+function clearSession() { try { sessionStorage.removeItem(SESSION_KEY); localStorage.removeItem(SESSION_KEY); } catch {} }
+function signOut() {
+  if (A.changes.length && !window.confirm('You have unpublished changes. Sign out and lose them?')) return;
+  A.changes = []; clearSession(); location.hash = ''; location.reload();
+}
+
+let failCount = 0, lockUntil = 0;
+function showGate(kind, msg) {
+  $('#app').hidden = true; $('#gate').hidden = false;
+  $('#gateLoading').hidden = true; $('#gateForm').hidden = false;
+  const m = $('#gateMsg'); m.className = 'gate-msg' + (kind ? ' ' + kind : ''); m.textContent = msg || '';
+  document.title = 'Sign in · BSc (Hons) Computer Science - Group A - Time Table';
+  setTimeout(() => $('#gUser').focus(), 50);
+}
+function bindGate() {
+  document.querySelectorAll('.pwtoggle').forEach(b => b.onclick = () => {
+    const i = document.getElementById(b.dataset.for), show = i.type === 'password';
+    i.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show';
+  });
+  $('#gAdmin').onclick = e => { e.preventDefault(); const m = $('#gateMsg'); m.className = 'gate-msg info'; m.textContent = 'Admins sign in here with their admin account. The Admin portal appears at the bottom of the timetable.'; $('#gUser').focus(); };
+  $('#gateForm').onsubmit = async e => {
+    e.preventDefault();
+    const form = $('#gateForm'), btn = $('#gBtn'), msg = $('#gateMsg');
+    const fail = (kind, text) => { msg.className = 'gate-msg ' + kind; msg.textContent = text; form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); };
+    if (Date.now() < lockUntil) return fail('err', `Too many attempts. Try again in ${Math.ceil((lockUntil - Date.now()) / 1000)} seconds.`);
+    const user = $('#gUser').value.trim(), pass = $('#gPass').value;
+    if (!user || !pass) return fail('err', 'Enter your username and password.');
+    if (!globalThis.crypto || !crypto.subtle) return fail('err', 'Sign-in needs a secure (https) page.');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Signing in…';
+    try {
+      liveVault = await fetchVault().catch(() => liveVault);
+      const res = await Vault.signIn(liveVault, user, pass);
+      data = await Vault.readData(liveVault, res.dek);
+      me = { uid: res.uid, username: Vault.norm(user), role: res.role, dek: res.dek, amk: res.amk, dekB64: res.dekB64, amkB64: res.amkB64,
+             keyId: liveVault.keyId, remember: $('#gRemember').checked };
+      writeSession(); failCount = 0; $('#gPass').value = '';
+      enterApp();
+    } catch (err) {
+      $('#gPass').value = '';
+      if (err.message === 'blocked') return fail('block', 'Your access to this timetable has been blocked. Contact your course admin if you think this is a mistake.');
+      failCount++; if (failCount >= 5) lockUntil = Date.now() + 30000 * (failCount - 4);
+      fail('err', 'That username or password is not right.');
+    } finally { btn.disabled = false; btn.textContent = 'Sign in'; }
+  };
+}
+
+function enterApp() {
+  $('#gate').hidden = true; $('#app').hidden = false;
+  document.title = 'BSc (Hons) Computer Science - Group A - Time Table';
+  $('#uAvatar').textContent = me.username.charAt(0);
+  $('#uName').textContent = me.username;
+  $('#uRole').textContent = me.role === 'admin' ? 'Admin' : 'Student';
+  $('#openUpdate').hidden = me.role !== 'admin';
+  source = 'published';
+  prepare(); readHash(); render();
+  if (!booted) { booted = true; bindUpdateDialog(); startClock(); bindAppChrome(); }
+  if (me.role === 'admin') setupAdmin(); else { $('#adminPortal').hidden = true; $('#adminLocked').hidden = false; }
+}
+function bindAppChrome() {
+  $('#signOutBtn').onclick = signOut;
+  $('#switchAccount').onclick = signOut;
+  $('#footAdmin').onclick = e => { e.preventDefault(); const t = me.role === 'admin' ? $('#adminPortal') : $('#adminLocked'); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  window.addEventListener('beforeunload', e => { if (A.changes.length) { e.preventDefault(); e.returnValue = ''; } });
+}
+
+/* ============ Update dialog ============ */
+function bindUpdateDialog() {
+  const dlg = $('#updateDlg');
+  const openDlg = () => { if (me && me.role === 'admin') { $('#importResult').className = 'result'; dlg.showModal(); } };
+  $('#openUpdate').onclick = openDlg;
+  $('#adminUpdate').onclick = openDlg;
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+
+  // Load the refresh script for the bookmarklet + copy button.
+  let scriptText = '';
+  fetch(SCRIPT_URL).then(r => r.ok ? r.text() : '').then(t => {
+    scriptText = t;
+    if (t) $('#bookmarklet').href = 'javascript:' + encodeURIComponent(t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, ''));
+  }).catch(() => {});
+  $('#bookmarklet').onclick = e => { e.preventDefault(); toast('Drag this button to your bookmarks bar, then click it on the TermTime schedule page.'); };
+  $('#copyScript').onclick = async () => {
+    if (!scriptText) { window.open(SCRIPT_URL, '_blank'); return; }
+    try { await navigator.clipboard.writeText(scriptText); $('#copyScript').textContent = 'Copied ✓'; setTimeout(() => $('#copyScript').textContent = 'Copy update script', 2000); }
+    catch { window.open(SCRIPT_URL, '_blank'); }
+  };
+
+  const drop = $('#drop'), fileIn = $('#fileIn');
+  drop.onclick = () => fileIn.click();
+  drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileIn.click(); } };
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+  drop.ondragleave = () => drop.classList.remove('over');
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) importFile(e.dataTransfer.files[0]); };
+  fileIn.onchange = () => fileIn.files[0] && importFile(fileIn.files[0]);
+}
+async function importFile(file) {
+  const out = $('#importResult');
+  try {
+    const next = JSON.parse(await file.text());
+    if (!valid(next)) throw new Error('This file is not a timetable export.');
+    const key = s => `${s.date} ${s.start} ${s.moduleCode} ${s.type}`;
+    const sig = s => `${s.end}|${s.room}|${s.mode}|${(s.staff||[]).join(',')}`;
+    const before = new Map(data.sessions.map(s => [key(s), sig(s)]));
+    const after = new Map(next.sessions.map(s => [key(s), sig(s)]));
+    let added = 0, removed = 0, changed = 0;
+    after.forEach((v,k) => { if (!before.has(k)) added++; else if (before.get(k) !== v) changed++; });
+    before.forEach((_,k) => { if (!after.has(k)) removed++; });
+    if (!me || me.role !== 'admin') throw new Error('Only admins can update the timetable.');
+    if (added + removed + changed) {
+      A.data = next; data = next; source = 'preview'; prepare();
+      if (!A.changes.includes(TT_CHANGE)) A.changes.push(TT_CHANGE);
+      renderAdmin();
+    }
+    weekIdx = Math.min(weekIdx, weeks.length - 1); render();
+    const total = added + removed + changed;
+    out.className = 'result ok';
+    out.innerHTML = total
+      ? `<b>Preview ready.</b> ${added} added, ${changed} changed, ${removed} removed. Press <b>Publish changes</b> in the Admin portal to share it.`
+      : `<b>You're up to date.</b> No changes since the last version (${next.sessions.length} classes).`;
+  } catch (err) {
+    out.className = 'result err';
+    out.textContent = err.message || 'Could not read that file.';
+  }
+}
+
+/* ============ Live clock + new-data check ============ */
+function startClock() {
+  const tick = () => {
+    $('#todayLabel').textContent = 'Today is ' + new Date().toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    const cd = $('#countdown');
+    if (cd) renderNext();
+  };
+  tick();
+  setInterval(() => { tick(); }, 30000);
+  // Re-render cards every minute so live/finished states stay accurate.
+  setInterval(() => { if (!document.querySelector('dialog[open]') && !document.querySelector('.more.open') && document.activeElement?.tagName !== 'INPUT') render(); }, 60000);
+  // When the tab comes back into view, check whether a newer timetable was published.
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden || !me || A.changes.length) return;
+    try {
+      const fresh = await fetchVault();
+      if (fresh.updated === liveVault.updated) return;
+      const u = fresh.users.find(x => x.uid === me.uid);
+      if (!u || u.status === 'blocked') { clearSession(); location.reload(); return; }
+      toast(fresh.keyId !== liveVault.keyId ? 'Access settings changed. Reload to continue.' : 'A newer timetable has been published.', true);
+    } catch {}
+  });
+}
+let toastTimer;
+function toast(msg, reload) {
+  $('#toastMsg').textContent = msg;
+  $('#toastBtn').hidden = !reload;
+  $('#toastBtn').onclick = () => location.reload();
+  $('#toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('#toast').classList.remove('show'), reload ? 12000 : 5000);
+}
+
+/* ============ Admin portal ============ */
+const TT_CHANGE = 'Update timetable data';
+const A = { people: [], data: null, changes: [], rekey: false, q: '', showAll: false, shown: new Set(), bound: false };
+const USER_RE = /^[a-z0-9._-]{3,32}$/;
+const ico = {
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  ban: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>',
+  key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>',
+};
+const siteUrl = () => location.origin + location.pathname;
+const loginText = p => `BSc (Hons) Computer Science - Group A - Time Table\n${siteUrl()}\nUsername: ${p.username}\nPassword: ${p.password}`;
+
+async function setupAdmin() {
+  $('#adminLocked').hidden = true; $('#adminPortal').hidden = false;
+  A.people = await Vault.listUsers(liveVault, me.amk);
+  A.data = data; A.changes = []; A.rekey = false;
+  if (!A.bound) bindAdmin();
+  $('#cPass').value = Vault.generatePassword();
+  loadGhForm();
+  renderAdmin();
+}
+function mark(text, rekey = true) { A.changes.push(text); if (rekey) A.rekey = true; renderAdmin(); }
+
+function renderAdmin() {
+  if (!me || me.role !== 'admin') return;
+  const active = A.people.filter(p => p.status === 'active').length;
+  $('#sUsers').textContent = A.people.length;
+  $('#sActive').textContent = active;
+  $('#sBlocked').textContent = A.people.length - active;
+  $('#sPublished').textContent = new Date(liveVault.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  $('#pendingBar').hidden = !A.changes.length;
+  $('#pendingTitle').textContent = `${A.changes.length} unpublished change${A.changes.length === 1 ? '' : 's'}: not live yet`;
+  $('#pendingList').innerHTML = A.changes.map(c => `<li>${esc(c)}</li>`).join('');
+  $('#publishBtn').disabled = !A.changes.length;
+  $('#publishBtn').textContent = A.changes.length ? `Publish ${A.changes.length} change${A.changes.length === 1 ? '' : 's'}` : 'Published';
+
+  const q = A.q.trim().toLowerCase();
+  const list = A.people.filter(p => !q || p.username.includes(q))
+    .sort((a, b) => (b.role === 'admin') - (a.role === 'admin') || a.username.localeCompare(b.username));
+  const wrap = $('#userTableWrap');
+  if (!list.length) { wrap.innerHTML = `<div class="empty-users">${q ? 'No users match your search.' : 'No users yet. Create the first one on the left.'}</div>`; return; }
+  const admins = A.people.filter(p => p.role === 'admin' && p.status === 'active').length;
+  wrap.innerHTML = `<table class="utable"><thead><tr><th>User</th><th>Password</th><th>Role</th><th>Status</th><th style="text-align:right">Actions</th></tr></thead><tbody>${list.map(p => {
+    const self = p.username === me.username;
+    const show = A.showAll || A.shown.has(p.username);
+    const lastAdmin = p.role === 'admin' && admins <= 1 && p.status === 'active';
+    const pend = p.pending ? `<span class="tag pend">${esc(p.pending)}</span>` : '';
+    const created = p.created ? new Date(p.created).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    return `<tr class="${p.status === 'blocked' ? 'is-blocked' : ''}" data-u="${esc(p.username)}">
+      <td data-l="User"><div class="uname"><span class="avatar">${esc(p.username.charAt(0))}</span><span>${esc(p.username)}${self ? '<span class="you">You</span>' : ''}<small>Added ${created}</small></span></div></td>
+      <td data-l="Password"><div class="pwcell"><code>${show ? esc(p.password) : '••••••••••'}</code>
+        <button class="mini" data-act="peek" title="${show ? 'Hide' : 'Show'} password" aria-label="${show ? 'Hide' : 'Show'} password">${ico.eye}</button>
+        <button class="mini" data-act="copypw" title="Copy password" aria-label="Copy password">${ico.copy}</button></div></td>
+      <td data-l="Role"><span class="tag ${p.role}">${p.role === 'admin' ? 'Admin' : 'Student'}</span></td>
+      <td data-l="Status"><span class="tag ${p.status}">${p.status === 'active' ? 'Active' : 'Blocked'}</span> ${pend}</td>
+      <td data-l="Actions"><div class="acts">
+        <button class="abtn" data-act="share" title="Copy the site link, username and password">${ico.send} Share login</button>
+        ${p.status === 'active'
+          ? `<button class="abtn danger" data-act="block" ${self || lastAdmin ? 'disabled title="You can\'t block yourself or the last admin"' : ''}>${ico.ban} Block</button>`
+          : `<button class="abtn ok" data-act="unblock">${ico.ok} Unblock</button>`}
+        <button class="abtn" data-act="reset">${ico.key} New password</button>
+        <button class="abtn danger" data-act="delete" ${self || lastAdmin ? 'disabled title="You can\'t delete yourself or the last admin"' : ''}>${ico.trash}</button>
+      </div></td></tr>`;
+  }).join('')}</tbody></table>`;
+}
+
+function confirmBox(title, text, yes = 'Confirm', danger = false) {
+  return new Promise(res => {
+    const d = $('#confirmDlg');
+    $('#cfTitle').textContent = title; $('#cfText').textContent = text;
+    const y = $('#cfYes'); y.textContent = yes; y.style.background = danger ? '#d13c41' : ''; y.style.borderColor = danger ? '#d13c41' : '';
+    const done = v => { d.close(); res(v); };
+    y.onclick = () => done(true); $('#cfNo').onclick = () => done(false);
+    d.oncancel = () => res(false);
+    d.showModal(); $('#cfNo').focus();
+  });
+}
+function showCred(p, lead) {
+  $('#crLead').textContent = lead;
+  $('#crBox').innerHTML = `<span>Site</span> ${esc(siteUrl())}<br><span>Username</span> ${esc(p.username)}<br><span>Password</span> ${esc(p.password)}`;
+  $('#crCopy').onclick = () => copyText(loginText(p), 'Login details copied');
+  $('#credDlg').showModal();
+}
+async function copyText(t, msg) {
+  try { await navigator.clipboard.writeText(t); toast(msg || 'Copied'); }
+  catch { window.prompt('Copy this:', t); }
+}
+
+function bindAdmin() {
+  A.bound = true;
+  $('#credDlg').addEventListener('click', e => { if (e.target === $('#credDlg') || e.target.closest('[data-close]')) $('#credDlg').close(); });
+  ['#cUser', '#cPass'].forEach(sel => $(sel).addEventListener('input', () => $('#createErr').classList.remove('show')));
+  $('#cGen').onclick = () => { $('#cPass').value = Vault.generatePassword(); $('#cPass').type = 'text'; };
+  $('#uSearch').oninput = e => { A.q = e.target.value; renderAdmin(); };
+  $('#showAllPw').onchange = e => { A.showAll = e.target.checked; renderAdmin(); };
+  $('#discardBtn').onclick = async () => {
+    if (!await confirmBox('Discard changes?', 'All unpublished changes will be thrown away.', 'Discard', true)) return;
+    if (source === 'preview') { data = await Vault.readData(liveVault, me.dek); source = 'published'; prepare(); render(); }
+    await setupAdmin(); toast('Changes discarded.');
+  };
+  $('#createForm').onsubmit = e => {
+    e.preventDefault();
+    const err = $('#createErr'), u = Vault.norm($('#cUser').value), pw = $('#cPass').value, role = $('#cRole').value;
+    const fail = m => { err.textContent = m; err.classList.add('show'); };
+    err.classList.remove('show');
+    if (!USER_RE.test(u)) return fail('Usernames need 3–32 characters: letters, numbers, dot, dash or underscore.');
+    if (A.people.some(p => p.username === u)) return fail(`"${u}" already exists.`);
+    if (pw.length < 8) return fail('Passwords need at least 8 characters.');
+    const p = { username: u, password: pw, role, status: 'active', created: new Date().toISOString(), pending: 'New' };
+    A.people.push(p);
+    mark(`Create ${role === 'admin' ? 'admin' : 'user'} "${u}"`);
+    $('#cUser').value = ''; $('#cPass').value = Vault.generatePassword(); $('#cRole').value = 'user';
+    showCred(p, 'Share these details with the student. The account starts working after you publish.');
+  };
+  $('#userTableWrap').addEventListener('click', async e => {
+    const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+    const p = A.people.find(x => x.username === b.closest('tr').dataset.u); if (!p) return;
+    const act = b.dataset.act;
+    if (act === 'peek') { A.shown.has(p.username) ? A.shown.delete(p.username) : A.shown.add(p.username); renderAdmin(); }
+    else if (act === 'copypw') copyText(p.password, 'Password copied');
+    else if (act === 'share') copyText(loginText(p), 'Login details copied: paste them to the student');
+    else if (act === 'block') {
+      if (!await confirmBox(`Block ${p.username}?`, `${p.username} won't be able to open the timetable once you publish, even on devices where they're already signed in.`, 'Block', true)) return;
+      p.status = 'blocked'; p.blockedAt = new Date().toISOString(); p.pending = 'Blocking';
+      mark(`Block "${p.username}"`);
+    } else if (act === 'unblock') {
+      p.status = 'active'; delete p.blockedAt; p.pending = 'Unblocking';
+      mark(`Unblock "${p.username}"`);
+    } else if (act === 'reset') {
+      if (!await confirmBox(`New password for ${p.username}?`, 'Their current password stops working once you publish.', 'Create new password')) return;
+      p.password = Vault.generatePassword(); p.pending = 'New password';
+      mark(`New password for "${p.username}"`);
+      showCred(p, 'Share the new password. It starts working after you publish.');
+    } else if (act === 'delete') {
+      if (!await confirmBox(`Delete ${p.username}?`, 'The account is removed completely. To pause access instead, use Block.', 'Delete', true)) return;
+      A.people = A.people.filter(x => x !== p);
+      mark(`Delete "${p.username}"`);
+    }
+  });
+  $('#publishBtn').onclick = publish;
+  $('#dlVault').onclick = () => publish({ download: true });
+  $('#ghSave').onclick = saveGh;
+  $('#ghForget').onclick = () => { const g = store.get(GH_KEY) || {}; delete g.tokenBox; store.set(GH_KEY, g); $('#ghToken').value = ''; loadGhForm(); ghMsg('Token removed from this browser.'); };
+}
+
+/* ---- Publishing ---- */
+async function buildVault() {
+  const people = A.people.map(({ username, password, role, status, created, blockedAt }) => ({ username, password, role, status, created, blockedAt }));
+  if (A.rekey) return Vault.rebuild(liveVault, { data: A.data, people, amk: me.amk, amkB64: me.amkB64 });
+  return { vault: await Vault.replaceData(liveVault, me.dek, A.data), dek: me.dek, dekB64: me.dekB64 };
+}
+async function publish(opts = {}) {
+  const btn = $('#publishBtn');
+  const gh = store.get(GH_KEY) || {};
+  const useGh = !opts.download && gh.owner && gh.repo && gh.tokenBox;
+  if (!opts.download && !useGh) {
+    $('#ghBox').open = true; $('#ghBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    ghMsg('Connect GitHub to publish with one click, or use "Download vault.json instead" and upload the file to your repository yourself.');
+    return;
+  }
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Encrypting…';
+  try {
+    const res = await buildVault();
+    const json = JSON.stringify(res.vault, null, 2) + '\n';
+    if (useGh) {
+      btn.innerHTML = '<span class="spinner"></span> Publishing…';
+      await ghCommit(json, `Timetable: ${A.changes.join('; ')}`.slice(0, 200));
+    } else {
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([json], { type: 'application/json' })), download: 'vault.json' });
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    liveVault = res.vault; me.dek = res.dek; me.dekB64 = res.dekB64; me.keyId = res.vault.keyId; writeSession();
+    A.people.forEach(p => delete p.pending); A.changes = []; A.rekey = false;
+    if (source === 'preview') { source = 'published'; prepare(); render(); }
+    renderAdmin();
+    toast(useGh ? 'Published. The site updates in about a minute.' : 'vault.json downloaded. Upload it to your repository (replace the old one) to publish.');
+  } catch (err) {
+    toast('Publishing failed: ' + (err.message || err));
+  } finally { btn.disabled = !A.changes.length; if (!A.changes.length) btn.textContent = 'Published'; else renderAdmin(); }
+}
+const ghHeaders = token => ({ Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' });
+function ghError(status) {
+  return status === 401 ? 'GitHub rejected the token (expired or wrong).'
+    : status === 403 ? 'The token is not allowed to write to this repository (it needs Contents: Read and write).'
+    : status === 404 ? 'Repository or branch not found, or the token can\'t see it.'
+    : status === 409 ? 'Someone else published at the same time. Reload the page and try again.'
+    : status === 422 ? 'GitHub refused the update (check the branch name).'
+    : `GitHub error ${status}.`;
+}
+async function ghToken() { const g = store.get(GH_KEY); return g && g.tokenBox ? (await Vault.open(me.amk, g.tokenBox)).t : ''; }
+async function ghCommit(content, message) {
+  const g = store.get(GH_KEY), token = await ghToken();
+  const url = `https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}/contents/vault.json`;
+  const h = ghHeaders(token);
+  let sha;
+  const cur = await fetch(`${url}?ref=${encodeURIComponent(g.branch || 'main')}`, { headers: h, cache: 'no-store' });
+  if (cur.ok) sha = (await cur.json()).sha; else if (cur.status !== 404) throw new Error(ghError(cur.status));
+  const bytes = new TextEncoder().encode(content); let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  const put = await fetch(url, { method: 'PUT', headers: { ...h, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, content: btoa(bin), branch: g.branch || 'main', ...(sha ? { sha } : {}) }) });
+  if (!put.ok) throw new Error(ghError(put.status));
+}
+function ghMsg(t, ok) { const m = $('#ghMsg'); m.textContent = t; m.style.color = ok ? '#11734a' : ''; }
+function loadGhForm() {
+  const g = store.get(GH_KEY) || {};
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+  $('#ghOwner').value = g.owner || (m ? m[1] : '');
+  $('#ghRepo').value = g.repo || (m ? (location.pathname.split('/')[1] || '') : '');
+  $('#ghBranch').value = g.branch || 'main';
+  $('#ghToken').value = ''; $('#ghToken').placeholder = g.tokenBox ? 'Saved (encrypted). Paste a new one to replace it' : 'github_pat_…';
+  const st = $('#ghState'); st.className = 'tag ' + (g.tokenBox ? 'active' : 'pend'); st.textContent = g.tokenBox ? `Connected · ${g.owner}/${g.repo}` : 'Not connected';
+}
+async function saveGh() {
+  const g = store.get(GH_KEY) || {};
+  g.owner = $('#ghOwner').value.trim(); g.repo = $('#ghRepo').value.trim(); g.branch = $('#ghBranch').value.trim() || 'main';
+  const t = $('#ghToken').value.trim();
+  if (!g.owner || !g.repo) return ghMsg('Enter the repository owner and name.');
+  if (t) g.tokenBox = await Vault.seal(me.amk, { t });
+  if (!g.tokenBox) return ghMsg('Paste an access token.');
+  store.set(GH_KEY, g);
+  ghMsg('Testing connection…');
+  try {
+    const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}`, { headers: ghHeaders(await ghToken()), cache: 'no-store' });
+    if (!r.ok) throw new Error(ghError(r.status));
+    const info = await r.json();
+    if (info.permissions && !info.permissions.push) throw new Error(ghError(403));
+    ghMsg(`Connected to ${info.full_name}. Publishing will commit vault.json to "${g.branch}".`, true);
+  } catch (err) { ghMsg(err.message); }
+  loadGhForm();
+}
+
+bindGate();
+load();
+})();
+</script>
+</body>
+</html>
