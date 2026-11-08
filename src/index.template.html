@@ -760,6 +760,7 @@ function prepare() {
     startAt: at(s.date, s.start), endAt: at(s.date, s.end),
     mins: toMin(s.end) - toMin(s.start), staff: s.staff || [] }))
     .sort((a,b) => a.startAt - b.startAt);
+  numberTeachingWeeks(sessions);
   data.modules.forEach((m,i) => styleOf[m.code] = PALETTE[i % PALETTE.length]);
   if (!F.modules) F.modules = data.modules.map(m => m.code);
   F.modules = F.modules.filter(c => styleOf[c]);
@@ -776,6 +777,17 @@ function prepare() {
     : `Timetable updated <b>${changed.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</b>`;
   $('#dataDot').classList.toggle('local', source === 'preview');
   $('#previewBar').classList.toggle('show', source === 'preview');
+}
+/* Week 1 = the Monday–Sunday week of the first class. Worked out from the dates every time data
+   loads, so the numbering stays right after any update (TermTime's own number is kept as termWeek). */
+function numberTeachingWeeks(list) {
+  if (!list.length) return;
+  const monday = d => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() - (x.getUTCDay() + 6) % 7); return x; };
+  const first = monday(list.reduce((m, s) => s.date < m ? s.date : m, list[0].date));
+  list.forEach(s => {
+    if (s.termWeek == null) s.termWeek = s.week;
+    s.week = Math.round((monday(s.date) - first) / 6048e5) + 1;
+  });
 }
 const cleanName = n => n.replace(/\s*\(\d+\)\s*$/, '');
 
@@ -985,7 +997,7 @@ function card(s, now, nextUp) {
       <div class="more" id="${id}">
         <dl>
           <dt>Activity</dt><dd>${esc(s.activity)}</dd>
-          <dt>Teaching week</dt><dd>Week ${s.week}</dd>
+          <dt>Teaching week</dt><dd>Week ${s.week}${s.termWeek != null && s.termWeek !== s.week ? ` <span style="color:var(--muted);font-weight:500">(TermTime week ${s.termWeek})</span>` : ''}</dd>
           <dt>When</dt><dd>${fmtDate(s.date,{weekday:'long',day:'numeric',month:'long'})}, ${s.start}–${s.end}</dd>
           ${s.building ? `<dt>Address</dt><dd>${esc(s.building)}</dd>` : ''}
           ${s.mode==='Online' ? `<dt>Join link</dt><dd>${safeUrl(s.joinUrl) ? `<a href="${esc(s.joinUrl)}" target="_blank" rel="noopener">${esc(s.joinUrl.replace('https://',''))}</a>` : 'See the TermTime portal'}</dd>` : ''}
