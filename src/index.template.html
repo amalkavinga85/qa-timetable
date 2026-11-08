@@ -668,6 +668,10 @@ dialog::backdrop{background:rgba(14,20,36,.55);backdrop-filter:blur(3px)}
       <h3>Assessments &amp; deadlines <span class="as-count" id="asAdminCount"></span></h3>
       <p class="hint" style="margin:-4px 0 12px">Shown as light-red cards on their day. Kept when you load new TermTime data. Changes go live when you publish.</p>
       <div class="alist" id="asList"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn sm" id="asImportBtn" type="button">Import from file (.json)</button>
+        <input type="file" id="asImportFile" accept=".json,application/json" hidden>
+      </div>
       <details style="margin-top:12px">
         <summary style="cursor:pointer;font-weight:800">Add an assessment</summary>
         <form id="asForm" novalidate style="margin-top:12px">
@@ -1697,6 +1701,29 @@ function renderAsAdmin() {
   if (!sel.options.length) sel.innerHTML = data.modules.map(m => `<option value="${esc(m.code)}">${esc(m.code)} · ${esc(m.name)}</option>`).join('');
 }
 function bindAsAdmin() {
+  $('#asImportBtn').onclick = () => $('#asImportFile').click();
+  $('#asImportFile').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      let list = JSON.parse(await f.text());
+      if (!Array.isArray(list)) list = list.assessments;
+      if (!Array.isArray(list) || !list.length) throw new Error('No assessments found in that file.');
+      const codes = new Set(data.modules.map(m => m.code));
+      const clean = list.map((a, i) => {
+        if (!a || !a.title || !/^\d{4}-\d{2}-\d{2}$/.test(a.date || '')) throw new Error(`Entry ${i + 1} needs a title and a date (YYYY-MM-DD).`);
+        if (!codes.has(a.moduleCode)) throw new Error(`Entry ${i + 1}: unknown module "${a.moduleCode}". Use one of ${[...codes].join(', ')}.`);
+        const o = { id: String(a.id || `as-${Date.now().toString(36)}-${i}`), moduleCode: a.moduleCode, title: String(a.title), kind: a.kind === 'Exam' ? 'Exam' : 'Deadline', date: a.date };
+        for (const k of ['due', 'start']) if (/^\d{2}:\d{2}$/.test(a[k] || '')) o[k] = a[k];
+        if (+a.durationMins > 0) o.durationMins = +a.durationMins;
+        for (const k of ['location', 'detail']) if (a[k]) o[k] = String(a[k]);
+        return o;
+      });
+      const ids = new Set(clean.map(a => a.id));
+      const merged = [...(A.data.assessments || []).filter(a => !ids.has(String(a.id))), ...clean];
+      applyDraft({ ...A.data, assessments: merged }, `Import ${clean.length} assessment${clean.length === 1 ? '' : 's'} from file`);
+      toast(`${clean.length} assessment${clean.length === 1 ? '' : 's'} imported. Press Publish to share them.`);
+    } catch (err) { toast('Import failed: ' + (err.message || 'not a valid file')); }
+  };
   $('#asKind').onchange = () => { $('#asTimeLbl').textContent = $('#asKind').value === 'Deadline' ? 'Due time (optional)' : 'Start time (optional)'; };
   $('#asList').addEventListener('click', async e => {
     const b = e.target.closest('[data-as-del]'); if (!b) return;
